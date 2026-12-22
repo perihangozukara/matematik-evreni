@@ -81,13 +81,13 @@ function cevir(src){
       if(BUYUK[k]) return `<mo largeop="true" movablelimits="false">${BUYUK[k]}</mo>`;
       if(FN.includes(k)) return `<mi class="fn">${k}</mi>`;
       if(SEM[k]) return mi(SEM[k]);
-      if(k==='pm'||k==='mp') return mo(OP[k],onek(i-3)); if(OP[k]) return mo(OP[k]);
+      if(k==='pm'||k==='mp') return mo(OP[k],onek(i-3)); if(k==='cdots'||k==='ldots') return mo(OP[k],' lspace=".08em" rspace=".08em"'); if(OP[k]) return mo(OP[k]);
       if(k===','||k===':'||k===';') return '<mspace width="0.22em"/>'; if(k==='!') return ''; if(k===' ') return '<mspace width="0.3em"/>'; if(k==='quad') return '<mspace width="1em"/>'; if(k==='qquad') return '<mspace width="2em"/>';
       if('{}%$#&_|'.includes(k)) return k==='%'?mi('%'):mo(k);
       return mi(k);
     }
     i++;
-    if(c==='-') return mo('−',onek(i-1)); if(c==='*') return mo('·'); if(c==='%') return mi('%');
+    if(c==='-') return mo('−',onek(i-1)); if(c==='+') return mo('+',onek(i-1)); if(c==='*') return mo('·'); if(c==='%') return mi('%');
     if(c==='|') return mo(c,' stretchy="false" lspace="0.05em" rspace="0.05em"'); if('()[]'.includes(c)) return mo(c,' stretchy="false"');
     if('}'===c) return '';
     return mo(c);

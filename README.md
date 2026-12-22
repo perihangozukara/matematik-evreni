@@ -5,6 +5,10 @@ Sıfırdan ileri düzeye, Türkçe ve etkileşimli bir matematik evreni. Her gez
 ## İçinde ne var?
 
 - **18 gezegen, 100 ders.** Sayılar, cebir, geometri, fonksiyonlar, trigonometri, olasılık, mantık, analiz, lineer cebir, matematiğin bilgisayardaki yeri, doğa ve kaos.
+- **Derine in.** Her dersin sonunda bir neden ya da ispat, ardından adım adım açılan iki zor örnek.
+- **Sinema.** 18 kısa matematik filmi; tarayıcıda çizilir, durdurulup geri sarılır, istenirse sesli okunur.
+- **İşlem atölyesi.** Dört işlem kareli kâğıtta, elde ve onluk bozma gösterilerek; ondalıklı sayılar dahil.
+- **Çalışma kâğıdı.** Konu seç, yazdır: cevap anahtarı ayrı sayfada. Aynı kâğıt numarası hep aynı soruları getirir.
 - **Soru çözücü.** Yazılan soruyu adım adım çözer: denklem, eşitsizlik, sistem, türev, integral, limit, matris, sayı problemleri ve bazı sözel problemler. Anlamadığı soruda bunu söyler.
 - **Zihin Dojosu.** Soroban (Japon abaküsü), zihinden abaküs canlandırması, 14 hızlı hesap tekniği, hız arenası.
 - **YKS Üssü.** 24 soru tipi ve strateji, her seferinde yeni sayılarla üretilen özgün sorular. Çıkmış soru içermez.
@@ -13,15 +17,19 @@ Sıfırdan ileri düzeye, Türkçe ve etkileşimli bir matematik evreni. Her gez
 - **Kavram haritası.** 100 durak, 142 bağ: hangi konu hangisine dayanıyor?
 - **Seyir defteri.** Aralıklı tekrar takvimi, ilerleme, yedek alma. Seviye belirleme sınavı.
 
+- **İnternetsiz kullanım.** Site bir kez açıldıktan sonra bağlantı olmadan da çalışır; telefona ya da bilgisayara uygulama gibi eklenebilir.
+
 ## Nasıl çalıştırılır?
 
 `index.html` dosyasını tarayıcıda açman yeterli. Kurulum, derleme ya da dış kütüphane yok.
 
 GitHub Pages için: bu klasörün içeriğini deponun köküne koy, Settings → Pages → `main` / root seç. Bütün yollar göreli olduğu için alt adreste de çalışır.
 
+Dosyalar değişince iki yerde sürüm artırılır: `js/cekirdek/yardimci.js` içindeki `surum` ve `sw.js` içindeki `AD`. Yeni bir `js` dosyası eklenirse `sw.js` listesine de yazılır.
+
 ## Gizlilik
 
-İlerleme yalnız ziyaretçinin kendi tarayıcısında (`localStorage`) tutulur, hiçbir yere gönderilmez. Site analiz aracı ya da çerez kullanmaz. Yazı tipleri (Onest, Unbounded) Google Fonts’tan yüklenir; yüklenemezse sistem yazı tipi kullanılır.
+İlerleme yalnız ziyaretçinin kendi tarayıcısında (`localStorage`) tutulur, hiçbir yere gönderilmez. İnternetsiz açılabilmesi için site dosyalarının bir kopyası da tarayıcıda saklanır. Site analiz aracı ya da çerez kullanmaz. Yazı tipleri (Onest, Unbounded) Google Fonts’tan yüklenir; yüklenemezse sistem yazı tipi kullanılır.
 
 ## Klasörler
 
@@ -30,7 +38,10 @@ GitHub Pages için: bu klasörün içeriğini deponun köküne koy, Settings →
 | `js/cekirdek/` | Sembolik hesap, formül yazımı, 2B ve 3B çizim motoru |
 | `js/evrenler.js` | Gezegen ve ders listesi, dersler arası bağlar, renkler |
 | `js/dersler/` | Derslerin anlatımı, sahneleri ve soru üreteçleri |
-| `js/ozel/` | Zihin, YKS, oyunlar, minikler, tarih, laboratuvar, harita, defter |
+| `js/derin/` | “Derine in” bölümleri |
+| `js/film/` | Sinema filmleri |
+| `sw.js`, `manifest.webmanifest`, `simge/` | İnternetsiz kullanım, uygulama simgeleri, paylaşım görseli |
+| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, YKS, oyunlar, minikler, tarih, laboratuvar, harita, defter |
 | `js/cozucu.js` | Soru çözücü |
 
 ## Güncel kalması gereken yer
