@@ -1,7 +1,7 @@
 /* SONSUZ · Matematik Evreni — çekirdek yardımcılar */
 (function(){
 'use strict';
-const SZ = window.SZ = { surum:'1.0', dersler:{}, ozel:{}, evrenler:[] };
+const SZ = window.SZ = { surum:'1.1', dersler:{}, ozel:{}, evrenler:[] };
 
 /* ---------- DOM ---------- */
 // h('div.kart#id', {onclick}, çocuklar...)

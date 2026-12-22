@@ -19,7 +19,7 @@ addEventListener('scroll',()=>ust.classList.toggle('dolu',scrollY>20&&!SZ.$('.uz
 SZ.araclar=[['sinema','Sinema','Büyük fikirler, birer dakikalık filmlerde'],['islem','İşlem atölyesi','Kendi işlemini yaz, elle nasıl yapıldığını izle'],['kagit','Çalışma kâğıdı','Konu seç, soruları yazdır'],['coz','Soru çöz','Denklem, problem, türev, integral'],['harita','Kavram haritası','Hangi konu hangisine dayanıyor?'],['seviye','Seviye belirleme','On iki soruda başlangıç noktan'],['defter','Seyir defteri','İlerlemen ve tekrarların']];
 /* örtü pencere */
 SZ.pencere=function(ic){ const once=document.activeElement; const kapa=()=>{ o.remove(); removeEventListener('keydown',tus); once&&once.focus&&once.focus(); }; const tus=e=>{ if(e.key==='Escape'){ e.stopPropagation(); kapa(); } }; const p=h('div.pencere',{role:'dialog','aria-modal':'true',tabindex:-1},h('button.dg.kapa',{type:'button',onclick:kapa},'Kapat'),ic); const o=h('div.ortu.kaydirilir',{onclick:e=>{ if(e.target===o) kapa(); }},p); document.body.append(o); addEventListener('keydown',tus); p.focus(); addEventListener('hashchange',()=>o.isConnected&&kapa(),{once:true}); return kapa; };
-function menu(){ SZ.temaUygula2=null; SZ.pencere([h('h2',{stil:{fontSize:'clamp(1.6rem,3.4vw,2.4rem)'}},'Nereye inelim?'),h('div.gz-liste',SZ.evrenler.map(e=>h('a',{href:'#/'+e.id},SZ.gezegenResim(e.id,56),h('span',h('b',e.ad),h('small',e.duzey+(e.dersler.length?` · ${e.dersler.length} durak`:'')))))),h('h2.menu-alt','Gezegenlerin dışında'),h('div.arac-liste',SZ.araclar.map(([y,a,s])=>h('a',{href:'#/'+y},h('b',a),h('small',s))))]); }
+function menu(){ SZ.temaUygula2=null; SZ.pencere([h('h2',{stil:{fontSize:'clamp(1.6rem,3.4vw,2.4rem)'}},'Nereye inelim?'),h('div.gz-liste',SZ.evrenler.map(e=>h('a',{href:'#/'+e.id},SZ.gezegenResim(e.id,56),h('span',h('b',e.ad),h('small',e.duzey+(e.dersler.length?` · ${e.dersler.length} durak`:'')))))),h('h2.menu-alt','Gezegenlerin dışında'),h('div.arac-liste',SZ.araclar.map(([y,a,s])=>h('a',{href:'#/'+y},h('b',a),h('small',s)))),SZ.uygulamaDugme()]); }
 
 /* ana sayfa */
 function ana(i){
@@ -54,4 +54,10 @@ async function git(){
   if(git.no>1) kok.focus({preventScroll:true});
 }
 addEventListener('hashchange',git); git();
+
+/* çevrimdışı kullanım: site bir kez açıldıktan sonra internetsiz de çalışır */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search))) addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(k=>{ const b=navigator.connection||{}; if(b.saveData) return; setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>k.active&&k.active.postMessage({is:'hepsi',yazi:document.querySelector('link[rel=stylesheet][href*="fonts.googleapis"]')?.href||''})),7000); }).catch(x=>console.warn('Çevrimdışı kullanım açılamadı:',x.message)); });
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data==='hazir') SZ.bildir('Sonsuz bu cihaza indi. Artık internetsiz de açılır.'); });
+let yukleme=null; addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); yukleme=e; }); addEventListener('appinstalled',()=>{ yukleme=null; SZ.bildir('Sonsuz cihazına eklendi. İnternetsiz de açabilirsin.'); });
+SZ.uygulamaDugme=()=>yukleme?h('p.uygulama',h('button.dg',{type:'button',async onclick(e){ const y=yukleme; if(!y) return; e.target.disabled=true; await y.prompt(); yukleme=null; }},'Cihazıma uygulama olarak ekle')):null;
 })();
