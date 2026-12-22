@@ -30,10 +30,12 @@ SZ.bosalt = el=>{ while(el.firstChild) el.removeChild(el.firstChild); return el;
 { const SES=[['ı',0,0],['i',0,0],['i',1,0],['ü',0,1],['ü',0,1],['e',0,1],['ı',1,0],['i',1,0],['i',0,0],['u',0,0]],ON=[,['u',0,0],['i',1,0],['u',0,0],['ı',0,1],['i',1,0],['ı',0,1],['i',0,1],['e',0,0],['a',0,0]];
   const son=s=>{ s=s.replace(/^0+(?=\d)/,''); const n=s.length; if(s[n-1]!=='0'||n===1) return SES[+s[n-1]]; if(s[n-2]!=='0') return ON[+s[n-2]]; if(s[n-3]!=='0'&&n>=3) return ['ü',0,0]; const z=/0+$/.exec(s)[0].length; return z<6?['i',0,0]:z<9?['u',0,0]:['a',0,0]; };
   SZ.ek=function(s,e){ const [v,un,sert]=son(String(s)),d=({e:'i',a:'ı'})[v]||v,k='aıou'.includes(v)?'a':'e',t=sert?'t':'d'; if(/^[iıuü]$/.test(e)||/^s[iıuü]$/.test(e)) return (un?'s':'')+d; if(/^y[iıuü]$/.test(e)) return (un?'y':'')+d; if(/^y?[ea]$/.test(e)) return (un?'y':'')+k; if(/^[dt][ea]$/.test(e)) return t+k; if(/^[dt][ea]n$/.test(e)) return t+k+'n'; if(/^[dt][ea]ki$/.test(e)) return t+k+'ki'; if(/^n?[iıuü]n$/.test(e)) return (un?'n':'')+d+'n'; if(/^[dt][iıuü]r$/.test(e)) return t+d+'r'; if(/^l[ea]r/.test(e)) return 'l'+k+'r'+(e.length>3?(k==='a'?'ı':'i')+e.slice(4):''); if(/^l[iıuü]/.test(e)) return 'l'+d+e.slice(2); if(/^ş?[ea]r$/.test(e)) return (un?'ş':'')+k+'r'; if(/^y?l[ea]$/.test(e)) return (un?'y':'')+'l'+k; return e; };
-  const EK=/^(\*\*)?( |’)(yi|yı|yu|yü|i|ı|u|ü|ye|ya(?! da)|e|a|de|da|te|ta|den|dan|ten|tan|in|ın|un|ün|nin|nın|nun|nün|dir|dır|dur|dür|tir|tır|tur|tür|yle|yla|le|la|ler|lar|leri|ları|lerin|ların|lik|lık|luk|lük|li|lı|lu|lü|si|sı|su|sü|deki|daki|teki|taki|er|ar|şer|şar)(?![\wçğıöşüâîÇĞİÖŞÜ’'])/;
+  const EK=/^(\*\*)?( |’)(yi|yı|yu|yü|i|ı|u|ü|ye|ya(?! da)|e|a|de|da|te|ta|den|dan|ten|tan|in|ın|un|ün|nin|nın|nun|nün|dir|dır|dur|dür|tir|tır|tur|tür|yle|yla|le|la|ler|lar|leri|ları|lerin|ların|lik|lık|luk|lük|li|lı|lu|lü|si|sı|su|sü|deki|daki|teki|taki|dadır|dedir|tadır|tedir|ını|ini|unu|ünü|ına|ine|una|üne|er|ar|şer|şar)(?![\wçğıöşüâîÇĞİÖŞÜ’'])/;
   const SAYI=/(?:^|[-+=<>%~≈ ]|\\cdot|\\times|\\approx|\\le|\\ge)\s*(\d[\d.]*)(?:(?:\{,\}|,)(\d+))?(?:\^\\circ)?$/;
   SZ.ekli=function(tex,s){ const m=EK.exec(s); if(!m) return s; const bos=m[2]===' '; if(bos&&/^d[ea]$/.test(m[3])) return s; let e=m[3]; const k=/^-?\\d?frac(\d|\{\d+\})(\d|\{\d+\})$/.exec(tex.trim()),n=SAYI.exec(tex.trim()); if(!/\\circ$/.test(tex.trim())){ if(k) e=SZ.ek(k[1].replace(/[{}]/g,''),e); else if(n) e=SZ.ek(n[2]||n[1].replace(/\./g,''),e); } return (m[1]||'')+'’'+e+s.slice(m[0].length); };
 }
+/* formül, önündeki parantez ve ardındaki ek/noktalama aynı satırda kalır */
+const BIR=/([(“]*)(<math class="ms">(?:(?!<\/math>)[^])*<\/math>)((?:<\/span>)?)((?:’[a-zçğıöşü]+)?[).,:;!?”…]*)/g;
 SZ.metin = function(s){
   if(s==null) return '';
   let on='';
@@ -41,7 +43,7 @@ SZ.metin = function(s){
     if(p.length>2 && p[0]==='$' && p[p.length-1]==='$'){ on=p.slice(1,-1); return on.length>18&&SZ.texBol?SZ.texBol(on):SZ.tex(on); }
     if(on) p=SZ.ekli(on,p); on='';
     return p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
-  }).join('');
+  }).join('').replace(BIR,(t,a,f,s,e)=>!a&&!e||f.replace(/<[^>]+>/g,'').length>24?t:`<span class="bir">${a}${f}${e}</span>${s}`);
 };
 SZ.kac = s=> String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -143,6 +145,7 @@ SZ.yukle=function(yollar){
   })));
 };
 SZ.ders=(evren,id,d)=>{ SZ.dersler[evren+'/'+id]=d; };
+SZ.derinler={}; SZ.derin=(evren,o)=>{ for(const k in o) SZ.derinler[evren+'/'+k]=o[k]; };
 
 /* ---------- küçük bildirim ---------- */
 SZ.bildir=function(m){ const e=SZ.h('div.bildirim',{role:'status',m}); document.body.append(e); requestAnimationFrame(()=>e.classList.add('ac')); setTimeout(()=>{e.classList.remove('ac');setTimeout(()=>e.remove(),400);},2600); };

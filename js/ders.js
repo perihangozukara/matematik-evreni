@@ -39,21 +39,30 @@ SZ.evrenSayfa=function(kok,e){
 };
 SZ.altBilgi=function(e){ const i=SZ.evrenler.indexOf(e),o=SZ.evrenler[i-1],s=SZ.evrenler[i+1]; return h('nav.ders-alt',{'aria-label':'Komşu gezegenler'},o?h('a',{href:'#/'+o.id},h('small','Önceki gezegen'),h('b',o.ad)):h('span'),s?h('a',{href:'#/'+s.id},h('small','Sonraki gezegen'),h('b',s.ad)):h('span')); };
 
+/* ---------- metin ve adım adım örnek ---------- */
+const paraf=t=>String(t).split('\n\n').map(p=>/^\$\$/.test(p)?h('div.bolk',{html:SZ.texBol(p.replace(/^\$\$|\$\$$/g,''),true)}):h('p',{m:p}));
+const adimli=(o,not)=>{ const l=h('ol'); let k=0; const b=h('button.dg',{type:'button',onclick(){ if(k>=o.c.length) return; l.append(h('li',{m:o.c[k++]})); SZ.ses.tik(); if(k>=o.c.length) b.remove(); else b.textContent='Sonraki adım'; }},'İlk adımı göster'); return h('div.ornek',h('p.soru',{m:o.s}),not?h('p.kaynak',not):null,l,b); };
+const ISLEM={'sayilar/toplama':['t','Kendi sayılarınla topla, çıkar'],'sayilar/carpma':['x','Kendi sayılarınla çarp'],'sayilar/bolme':['b','Kendi sayılarınla böl']};
+
 /* ---------- ders sayfası ---------- */
 SZ.dersSayfa=function(kok,e,d){
   const yol=e.id+'/'+d.id,ic=SZ.dersler[yol]; const i=e.dersler.indexOf(d),on=e.dersler[i-1],so=e.dersler[i+1]; SZ.kayit.ziyaret(yol);
   const bas=h('header.ders-bas',h('h1',d.ad)); if(!ic){ kok.append(h('div.sayfa.ders',h('div.kap',bas,h('p','Bu durak yüklenemedi. Sayfayı yenilemeyi dene.')))); return; }
   bas.append(h('p.merak',{m:ic.merak})); if(d.on.length) bas.append(h('p.on-bilgi','Önce şunları bilmek işini kolaylaştırır: ',d.on.map((o,k)=>[k?', ':'',h('a',{href:'#/'+o},SZ.dersBilgi(o).ad)])));
-  SZ.filmBul(yol).forEach(f=>bas.append(h('a.film-serit',{href:'#/sinema/'+f.id+'?o=1'},h('i',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>'}),h('span',h('small','Bir dakikalık film'),f.ad))));
+  const dr=SZ.derinler[yol],serit=h('div.serit-sira'); SZ.filmBul(yol).forEach(f=>serit.append(h('a.film-serit',{href:'#/sinema/'+f.id+'?o=1'},h('i',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>'}),h('span',h('small','Bir dakikalık film'),f.ad))));
+  if(ISLEM[yol]) serit.append(h('a.film-serit',{href:'#/islem?o='+ISLEM[yol][0]},h('i.iki',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 4v8M4 8h8M14 17h7M5 20 19 4"/></svg>'}),h('span',h('small','İşlem atölyesi'),ISLEM[yol][1])));
+  if(dr) serit.append(h('button.film-serit',{type:'button',onclick(){ der.scrollIntoView({behavior:SZ.azHareket()?'auto':'smooth',block:'start'}); der.focus({preventScroll:true}); }},h('i.uc',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>'}),h('span',h('small','Derine in'),h('span',{m:dr.n[0]}))));
+  if(serit.children.length) bas.append(serit);
   const sahne=h('div.sahne'),an=h('div.anlatim');
-  (ic.adim||[]).forEach(([b,t])=>an.append(h('section',b?h('h2',{m:b}):null,...String(t).split('\n\n').map(p=>/^\$\$/.test(p)?h('div.bolk',{html:SZ.texBol(p.replace(/^\$\$|\$\$$/g,''),true)}):h('p',{m:p})))));
+  (ic.adim||[]).forEach(([b,t])=>an.append(h('section',b?h('h2',{m:b}):null,...paraf(t))));
   if(ic.formul) an.append(h('section',h('h2','Aklında kalsın'),h('div.formul',{html:[].concat(ic.formul).map(f=>'<div class="bolk">'+SZ.texBol(f,true)+'</div>').join('')})));
-  if(ic.ornek){ const l=h('ol'); let k=0; const c=ic.ornek.c; const b=h('button.dg',{type:'button',onclick(){ l.append(h('li',{m:c[k++]})); SZ.ses.tik(); if(k>=c.length) b.remove(); else b.textContent='Sonraki adım'; }},'İlk adımı göster'); an.append(h('section',h('h2','Birlikte çözelim'),h('div.ornek',h('p.soru',{m:ic.ornek.s}),h('p.kaynak','Önce kendin dene, sonra adımları aç.'),l,b))); }
+  if(ic.ornek) an.append(h('section',h('h2','Birlikte çözelim'),adimli(ic.ornek,'Önce kendin dene, sonra adımları aç.')));
   if(ic.dikkat) an.append(h('section',h('div.dikkat',h('h2','Sık yapılan hata'),h('p',{m:ic.dikkat}))));
   if(ic.nerede) an.append(h('section',h('h2','Nerede işe yarar?'),h('p',{m:ic.nerede})));
   const al=h('section'); if(ic.soru){ const ur=[].concat(ic.soru); let n=0; const sir=SZ.R.k(ur.map((_,j)=>j)); an.append(al); SZ.alistirma(al,{id:yol,uret:()=>ur[sir[n++%sir.length]](SZ.R),bitti(k){ const ilk=!SZ.kayit.bitti(yol); SZ.kayit.tamam(yol); SZ.ses.zafer(); k.prepend(h('p.bas',{stil:{fontSize:'1.2rem'}},ilk?'Bu durağı tamamladın. Birkaç gün sonra seni tekrar için çağıracağız.':'Tekrar tamam. Bilgi biraz daha kalıcılaştı.')); if(so) k.append(h('p',{stil:{marginTop:'14px'}},h('a.dg',{href:'#/'+e.id+'/'+so.id},'Sıradaki durak: '+so.ad))); SZ.ustTazele(); }}); }
   const devam=SZ.tumDersler().filter(x=>x.on.includes(yol)); if(devam.length) an.append(h('section',h('h2','Buradan nereye çıkılır?'),h('div.baglar',devam.map(x=>h('a',{href:'#/'+x.yol},x.ad)))));
-  kok.append(h('div.sayfa.ders',h('div.kap',bas,h('div.ders-gov',sahne,an),h('nav.ders-alt',{'aria-label':'Dersler arası'},on?h('a',{href:'#/'+e.id+'/'+on.id},h('small','Önceki durak'),h('b',on.ad)):h('a',{href:'#/'+e.id},h('small','Gezegen'),h('b',e.ad)),so?h('a',{href:'#/'+e.id+'/'+so.id},h('small','Sonraki durak'),h('b',so.ad)):h('a',{href:'#/'+e.id},h('small','Gezegene dön'),h('b',e.ad))))));
+  const der=dr?h('section.derin',{tabindex:'-1','aria-label':'Derine in'},h('h2','Derine in'),h('div.derin-iki',h('div.neden',h('h3',{m:dr.n[0]}),...paraf(dr.n[1])),h('div.derin-or',h('h3','Orta zorlukta'),adimli(dr.o[0]),h('h3','Zor'),adimli(dr.o[1])))):null;
+  kok.append(h('div.sayfa.ders',h('div.kap',bas,h('div.ders-gov',sahne,an),der,h('nav.ders-alt',{'aria-label':'Dersler arası'},on?h('a',{href:'#/'+e.id+'/'+on.id},h('small','Önceki durak'),h('b',on.ad)):h('a',{href:'#/'+e.id},h('small','Gezegen'),h('b',e.ad)),so?h('a',{href:'#/'+e.id+'/'+so.id},h('small','Sonraki durak'),h('b',so.ad)):h('a',{href:'#/'+e.id},h('small','Gezegene dön'),h('b',e.ad))))));
   if(ic.sahne){ const a=SZ.arac(sahne,e.tema); SZ.sayfaKapanis(a.kapat); try{ ic.sahne(a); }catch(x){ console.error(yol,x); a.alan.append(h('p.uyari','Bu sahne açılamadı.')); } if(ic.gorev) sahne.append(h('div.gorev',{m:'**Dene:** '+ic.gorev})); }
 };
 })();

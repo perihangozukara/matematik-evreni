@@ -47,7 +47,7 @@ async function git(){
   const e=SZ.evren(a); onceki=e?a:null; const T=e?e.tema:SZ.uzayTema; SZ.temaUygula(T); yer.textContent=e?e.ad:({harita:'Kavram haritası',defter:'Seyir defteri',seviye:'Seviye belirleme',coz:'Soru çöz',sinema:'Sinema',islem:'İşlem atölyesi',kagit:'Çalışma kâğıdı'}[a]||''); yer.href=e?(b?'#/'+a:'#/?g='+a):'#/';
   if(!e&&!OZEL[a]){ kok.append(h('div.kap',{stil:{paddingTop:'140px'}},h('h1','Bu koordinatta gezegen yok.'),h('p',{stil:{marginTop:'20px'}},h('a.dg.ana',{href:'#/'},'Galaksiye dön')))); return; }
   kok.append(yuk); const betik=e?(e.ozel?'js/ozel/'+e.ozel+'.js':'js/dersler/'+a+'.js'):OZEL[a];
-  try{ await SZ.yukle(betik); }catch(x){ if(bu!==git.no) return; SZ.bosalt(kok).append(h('div.kap',{stil:{paddingTop:'140px'}},h('h1','Bağlantı koptu.'),h('p','Bu bölüm yüklenemedi. İnternetini kontrol edip tekrar dene.'),h('button.dg.ana',{type:'button',onclick:git},'Tekrar dene'))); return; }
+  try{ if(e&&!e.ozel&&b) await Promise.all([SZ.yukle(betik),SZ.yukle('js/derin/'+a+'.js').catch(x=>console.warn(x.message))]); else await SZ.yukle(betik); }catch(x){ if(bu!==git.no) return; SZ.bosalt(kok).append(h('div.kap',{stil:{paddingTop:'140px'}},h('h1','Bağlantı koptu.'),h('p','Bu bölüm yüklenemedi. İnternetini kontrol edip tekrar dene.'),h('button.dg.ana',{type:'button',onclick:git},'Tekrar dene'))); return; }
   if(bu!==git.no) return; yuk.remove();
   if(e&&!e.ozel){ const d=b&&e.dersler.find(x=>x.id===b); document.title=(d?d.ad+' · ':'')+e.ad+' · Sonsuz'; d?SZ.dersSayfa(kok,e,d):SZ.evrenSayfa(kok,e); }
   else { document.title=(e?e.ad:yer.textContent)+' · Sonsuz'; SZ.ozel[a](kok,b,par,e); }

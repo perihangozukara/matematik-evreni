@@ -32,12 +32,13 @@ function cevir(src){
   }
   function uslu(){
     const fm=src[i]==='\\'&&src.slice(i).match(/^\\(sin|cos|tan|cot|sec|csc|ln|log|arcsin|arccos|arctan|det)(?![a-zA-Z])/); if(fm){ const once=/[a-zA-Z0-9})]\s*$/.test(src.slice(0,i))&&!/\\[a-zA-Z]+\s*$/.test(src.slice(0,i)); const ic=uslu2(); bos(); return (once?'<mspace width="0.14em"/>':'')+ic+(src[i]==='('||src[i]==='}'||i>=n?'':'<mspace width="0.14em"/>'); } return uslu2(); }
-  function uslu2(){
+  function uslu2(){ /* türev işareti (′) yazı tipinde zaten yukarıdadır; üs yapılmaz, yanına konur */
     const bas=i; let limits=false;
     if(src[i]==='\\'){ const m=src.slice(i).match(/^\\(sum|prod|lim|max|min|bigcup|bigcap)(?![a-zA-Z])/); if(m) limits=true; }
-    let a=atom(), alt=null, ust=null;
-    for(;;){ bos(); if(src[i]==='_'&&alt==null){i++;alt=arg();} else if(src[i]==='^'&&ust==null){i++;ust=arg();} else if(src[i]==="'"){ let k='';while(src[i]==="'"){k+='′';i++;} ust=ust?mr(mo(k)+ust):mo(k);} else break; }
+    let a=atom(), alt=null, ust=null, ussu='';
+    for(;;){ bos(); if(src[i]==='_'&&alt==null){i++;alt=arg();} else if(src[i]==='^'&&ust==null){i++;ust=arg();} else if(src[i]==="'"){ let k='';while(src[i]==="'"){k+='′';i++;} ussu+=`<mo class="ussu" form="postfix" lspace="0.03em" rspace="0em">${k}</mo>`;} else break; }
     if(i===bas) { i++; return ''; }
+    if(ussu&&(alt||ust)) return `<mrow>${alt?`<msub>${a}${alt}</msub>`:a}${ust?`<msup>${ussu}${ust}</msup>`:ussu}</mrow>`; if(ussu) return `<mrow>${a}${ussu}</mrow>`;
     if(alt&&ust) return limits?`<munderover>${a}${alt}${ust}</munderover>`:`<msubsup>${a}${alt}${ust}</msubsup>`;
     if(alt) return limits?`<munder>${a}${alt}</munder>`:`<msub>${a}${alt}</msub>`;
     if(ust) return limits?`<mover>${a}${ust}</mover>`:`<msup>${a}${ust}</msup>`;
@@ -54,6 +55,7 @@ function cevir(src){
     return t;
   }
   const ayrac=()=>{ bos(); if(src[i]==='\\'){const k=komut(); return k==='{'?'{':k==='}'?'}':(OP[k]||k);} return src[i++]; };
+  const onek=j=>/(^|[({[=,+<>&|:]|\\(cdot|times|le|ge|ne|to|Rightarrow|div|left\(|quad|approx|in|\\))\s*$/.test(src.slice(0,j))?' form="prefix"':'';
   function atom(){
     bos(); const c=src[i]; if(c==null) return '';
     if(c==='{'){ i++; const r=dizi('}'); i++; return mr(r); }
@@ -61,10 +63,10 @@ function cevir(src){
     if(/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(c)){ i++; return mi(c); }
     if(c==='\\'){
       const k=komut();
-      if(k==='frac'||k==='dfrac'||k==='tfrac'){ const a=arg(1),b=arg(1); return `<mfrac>${a}${b}</mfrac>`; }
+      if(k==='frac'||k==='dfrac'||k==='tfrac'){ const a=arg(1),b=arg(1); return `<mfrac${k==='dfrac'?' displaystyle="true"':''}>${a}${b}</mfrac>`; }
       if(k==='binom'){ const a=arg(),b=arg(); return mr(mo('(')+`<mfrac linethickness="0">${a}${b}</mfrac>`+mo(')')); }
       if(k==='sqrt'){ bos(); if(src[i]==='['){ i++; const d=dizi(']'); i++; const a=arg(); return `<mroot>${a}${mr(d)}</mroot>`; } return `<msqrt>${arg()}</msqrt>`; }
-      if(k==='text'||k==='mathrm') return `<mtext>${ka(ham()).replace(/^ | $/g,'\u00a0')}</mtext>`;
+      if(k==='text'||k==='mathrm'){ const y=ka(ham()).replace(/^ | $/g,'\u00a0'); return /[^\s\u00a0]/.test(y)?`<mi mathvariant="normal" class="fn">${y}</mi>`:`<mtext>${y}</mtext>`; } // mtext boşluk sayılır, yanındaki işaretin aralığını yutar
       if(k==='mathbb'){ const x=ham(); return mi(BB[x]||x); }
       if(k==='mathbf'||k==='bf') return `<mi class="kalin" mathvariant="normal">${ka(ham())}</mi>`;
       if(k==='c'){ const r=ham(); return `<mrow class="r-${r}">${arg()}</mrow>`; } // \c{1}{...} renkli
@@ -79,13 +81,13 @@ function cevir(src){
       if(BUYUK[k]) return `<mo largeop="true" movablelimits="false">${BUYUK[k]}</mo>`;
       if(FN.includes(k)) return `<mi class="fn">${k}</mi>`;
       if(SEM[k]) return mi(SEM[k]);
-      if(OP[k]) return mo(OP[k]);
+      if(k==='pm'||k==='mp') return mo(OP[k],onek(i-3)); if(OP[k]) return mo(OP[k]);
       if(k===','||k===':'||k===';') return '<mspace width="0.22em"/>'; if(k==='!') return ''; if(k===' ') return '<mspace width="0.3em"/>'; if(k==='quad') return '<mspace width="1em"/>'; if(k==='qquad') return '<mspace width="2em"/>';
       if('{}%$#&_|'.includes(k)) return k==='%'?mi('%'):mo(k);
       return mi(k);
     }
     i++;
-    if(c==='-') return mo('−',/(^|[({[=,+<>&|:]|\\(cdot|times|le|ge|ne|to|Rightarrow|div|left\(|quad|approx|in|\\))\s*$/.test(src.slice(0,i-1))?' form="prefix"':''); if(c==='*') return mo('·'); if(c==='%') return mi('%');
+    if(c==='-') return mo('−',onek(i-1)); if(c==='*') return mo('·'); if(c==='%') return mi('%');
     if(c==='|') return mo(c,' stretchy="false" lspace="0.05em" rspace="0.05em"'); if('()[]'.includes(c)) return mo(c,' stretchy="false"');
     if('}'===c) return '';
     return mo(c);
@@ -93,7 +95,7 @@ function cevir(src){
   return dizi(null);
 }
 const bellek=new Map();
-SZ.tex=function(s,blok){ const a=(blok?'B':'S')+s; if(!bellek.has(a)){ let ic; try{ ic=cevir(s);}catch(e){ ic=`<mtext>${ka(s)}</mtext>`; } bellek.set(a,`<math${blok?' display="block"':''} class="${blok?'mb':'ms'}"><mrow>${ic}</mrow></math>`); } return bellek.get(a); };
+SZ.tex=function(s,blok){ const a=(blok?'B':'S')+s; if(!bellek.has(a)){ let ic; try{ ic=cevir(s).replace(/^<mo>(?=[=≈⇒→≤≥≠≡∈⊂]|&[lg]t;)/,'<mo lspace="0em">');}catch(e){ ic=`<mtext>${ka(s)}</mtext>`; } bellek.set(a,`<math${blok?' display="block"':''} class="${blok?'mb':'ms'}"><mrow>${ic}</mrow></math>`); } return bellek.get(a); };
 SZ.texB=s=>SZ.tex(s,true);
 /* uzun formülü en dıştaki işaretlerden böler (=, ≈, ⇒, <, \quad; parça hâlâ uzunsa +, −): dar ekranda satıra iner, hiçbir parçası gizlenmez */
 { const L1=/^(approx|Rightarrow|implies|Leftrightarrow|to|rightarrow|leftarrow|le|leq|ge|geq|ne|neq|equiv)$/,L2=/^(pm|mp|lor|land|vee|wedge|text)$/; const boy=x=>x.replace(/\\(sin|cos|tan|cot|log|lim|int|sum)/g,'xxx').replace(/\\(d?frac|left|right|text|sqrt|,|;|!|:)/g,'').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}^_\s]/g,'').length;
@@ -102,5 +104,5 @@ const bolum=(s,ust)=>{ const p=[]; let d=0,b=0,bs=false; const kes=(i,j,bosluk)=
     else if('{(['.includes(c)){ if(!ust&&!d&&c==='('&&/\)(\^\{?\w\}?)?\s*$/.test(s.slice(b,i))&&boy(s.slice(b,i))>=7) kes(i,i,false); d++; } else if('})]'.includes(c)) d--; else if(!d&&(ust?'=<>'.includes(c):'+-'.includes(c)&&uygun())) kes(i,i,false); }
   kes(s.length,s.length,false); return p; };
 SZ.texBol=(s,buyuk)=>{ let p=bolum(s,true); for(let i=0;i<p.length-1;i++) if((!i||p[i][1])&&!p[i+1][1]&&boy(p[i][0])<=9&&boy(p[i][0]+p[i+1][0])<=26) p.splice(i,2,[p[i][0]+' '+p[i+1][0],p[i][1]]); p=p.flatMap(([x,b])=>boy(x)>17?bolum(x,false).map((q,i)=>[q[0],i?false:b]):[[x,b]]);
-  return `<span class="bolf${buyuk?' by':''}">`+p.map(([x,b],i)=>(i?b?'<i class="ar"> </i>':'<wbr>':'')+SZ.tex(x).replace('<math ',buyuk?'<math displaystyle="true" ':'<math ').replace(/<mrow><mo(?![^>]*form)(?=[^>]*>[=<>≈⇒⇔→←≤≥≠≡+−±∓∨∧-]|[^>]*>&[lg]t;)/,i||/^[=<>]/.test(x)?'<mrow><mo form="infix"':'<mrow><mo')).join('')+'</span>'; }; }
+  return `<span class="bolf${buyuk?' by':''}">`+p.map(([x,b],i)=>(i?b?'<i class="ar"> </i>':'<wbr>':'')+SZ.tex(x).replace('<math ',buyuk?'<math displaystyle="true" ':'<math ').replace(/<mrow><mo([^>]*)>([^<]*)<\/mo>/,(t,o,c)=>i&&!b||/^[=<>]/.test(x)?(/^([=<>≈⇒⇔→←≤≥≠≡+−±∓∨∧]|&[lg]t;)$/.test(c)?'<mrow><mo form="infix" lspace="0.24em" rspace="0.24em">'+c+'</mo>':t):t)).join('')+'</span>'; }; }
 })();
