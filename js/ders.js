@@ -34,7 +34,7 @@ SZ.evrenHero=function(e,ek){
 SZ.evrenSayfa=function(kok,e){
   const l=h('ol.durak'); const siradaki=e.dersler.find(d=>!SZ.kayit.bitti(e.id+'/'+d.id));
   e.dersler.forEach(d=>{ const y=e.id+'/'+d.id,b=SZ.kayit.bitti(y); l.append(h('li',h('a'+(b?'.bitti':''),{href:'#/'+y},h('span.sim'+(d.sim.length>4?'.uz':''),{'aria-hidden':'true'},d.sim),h('span',h('b',d.ad),h('span.ne',{m:d.ne}))))); });
-  const ek=h('div.dg-sira',{stil:{marginTop:'22px'}},h('a.dg.ana',{href:'#/'+e.id+'/'+(siradaki||e.dersler[0]).id},siradaki===e.dersler[0]?'İlk durağa git':siradaki?'Kaldığın yerden: '+siradaki.ad:'Baştan gez'));
+  const ek=h('div.dg-sira',{stil:{marginTop:'22px'}},h('a.dg.ana',{href:'#/'+e.id+'/'+(siradaki||e.dersler[0]).id},siradaki===e.dersler[0]?'İlk durağa git':siradaki?'Kaldığın yerden: '+siradaki.ad:'Baştan gez'),h('a.dg',{href:'#/kagit?k='+e.dersler.map(d=>e.id+'/'+d.id).join(',')+'&n=20&t='+encodeURIComponent(e.ad)},'Çalışma kâğıdı'));
   kok.append(h('div.sayfa',SZ.evrenHero(e,ek),h('div.kap',l,SZ.altBilgi(e))));
 };
 SZ.altBilgi=function(e){ const i=SZ.evrenler.indexOf(e),o=SZ.evrenler[i-1],s=SZ.evrenler[i+1]; return h('nav.ders-alt',{'aria-label':'Komşu gezegenler'},o?h('a',{href:'#/'+o.id},h('small','Önceki gezegen'),h('b',o.ad)):h('span'),s?h('a',{href:'#/'+s.id},h('small','Sonraki gezegen'),h('b',s.ad)):h('span')); };
@@ -42,6 +42,7 @@ SZ.altBilgi=function(e){ const i=SZ.evrenler.indexOf(e),o=SZ.evrenler[i-1],s=SZ.
 /* ---------- metin ve adım adım örnek ---------- */
 const paraf=t=>String(t).split('\n\n').map(p=>/^\$\$/.test(p)?h('div.bolk',{html:SZ.texBol(p.replace(/^\$\$|\$\$$/g,''),true)}):h('p',{m:p}));
 const adimli=(o,not)=>{ const l=h('ol'); let k=0; const b=h('button.dg',{type:'button',onclick(){ if(k>=o.c.length) return; l.append(h('li',{m:o.c[k++]})); SZ.ses.tik(); if(k>=o.c.length) b.remove(); else b.textContent='Sonraki adım'; }},'İlk adımı göster'); return h('div.ornek',h('p.soru',{m:o.s}),not?h('p.kaynak',not):null,l,b); };
+addEventListener('beforeprint',()=>{ const s=SZ.ses.acik; SZ.ses.acik=false; document.querySelectorAll('.ornek .dg').forEach(b=>{ for(let i=0;i<12&&b.isConnected;i++) b.click(); }); SZ.ses.acik=s; }); // yazdırınca çözümler açık basılır
 const ISLEM={'sayilar/toplama':['t','Kendi sayılarınla topla, çıkar'],'sayilar/carpma':['x','Kendi sayılarınla çarp'],'sayilar/bolme':['b','Kendi sayılarınla böl']};
 
 /* ---------- ders sayfası ---------- */
@@ -59,7 +60,7 @@ SZ.dersSayfa=function(kok,e,d){
   if(ic.ornek) an.append(h('section',h('h2','Birlikte çözelim'),adimli(ic.ornek,'Önce kendin dene, sonra adımları aç.')));
   if(ic.dikkat) an.append(h('section',h('div.dikkat',h('h2','Sık yapılan hata'),h('p',{m:ic.dikkat}))));
   if(ic.nerede) an.append(h('section',h('h2','Nerede işe yarar?'),h('p',{m:ic.nerede})));
-  const al=h('section'); if(ic.soru){ const ur=[].concat(ic.soru); let n=0; const sir=SZ.R.k(ur.map((_,j)=>j)); an.append(al); SZ.alistirma(al,{id:yol,uret:()=>ur[sir[n++%sir.length]](SZ.R),bitti(k){ const ilk=!SZ.kayit.bitti(yol); SZ.kayit.tamam(yol); SZ.ses.zafer(); k.prepend(h('p.bas',{stil:{fontSize:'1.2rem'}},ilk?'Bu durağı tamamladın. Birkaç gün sonra seni tekrar için çağıracağız.':'Tekrar tamam. Bilgi biraz daha kalıcılaştı.')); if(so) k.append(h('p',{stil:{marginTop:'14px'}},h('a.dg',{href:'#/'+e.id+'/'+so.id},'Sıradaki durak: '+so.ad))); SZ.ustTazele(); }}); }
+  const al=h('section'); if(ic.soru){ const ur=[].concat(ic.soru); let n=0; const sir=SZ.R.k(ur.map((_,j)=>j)); an.append(al); SZ.alistirma(al,{id:yol,uret:()=>ur[sir[n++%sir.length]](SZ.R),bitti(k){ const ilk=!SZ.kayit.bitti(yol); SZ.kayit.tamam(yol); SZ.ses.zafer(); k.prepend(h('p.bas',{stil:{fontSize:'1.2rem'}},ilk?'Bu durağı tamamladın. Birkaç gün sonra seni tekrar için çağıracağız.':'Tekrar tamam. Bilgi biraz daha kalıcılaştı.')); if(so) k.append(h('p',{stil:{marginTop:'14px'}},h('a.dg',{href:'#/'+e.id+'/'+so.id},'Sıradaki durak: '+so.ad))); SZ.ustTazele(); }}); al.append(h('p.kg-bag',h('a',{href:'#/kagit?k='+yol+'&n=12'},'Bu konudan çalışma kâğıdı yazdır'))); }
   const devam=SZ.tumDersler().filter(x=>x.on.includes(yol)); if(devam.length) an.append(h('section',h('h2','Buradan nereye çıkılır?'),h('div.baglar',devam.map(x=>h('a',{href:'#/'+x.yol},x.ad)))));
   const der=dr?h('section.derin',{tabindex:'-1','aria-label':'Derine in'},h('h2','Derine in'),h('div.derin-iki',h('div.neden',h('h3',{m:dr.n[0]}),...paraf(dr.n[1])),h('div.derin-or',h('h3','Orta zorlukta'),adimli(dr.o[0]),h('h3','Zor'),adimli(dr.o[1])))):null;
   kok.append(h('div.sayfa.ders',h('div.kap',bas,h('div.ders-gov',sahne,an),der,h('nav.ders-alt',{'aria-label':'Dersler arası'},on?h('a',{href:'#/'+e.id+'/'+on.id},h('small','Önceki durak'),h('b',on.ad)):h('a',{href:'#/'+e.id},h('small','Gezegen'),h('b',e.ad)),so?h('a',{href:'#/'+e.id+'/'+so.id},h('small','Sonraki durak'),h('b',so.ad)):h('a',{href:'#/'+e.id},h('small','Gezegene dön'),h('b',e.ad))))));

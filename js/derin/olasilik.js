@@ -38,7 +38,7 @@ $$P(A)\,P(B|A)=P(A\cap B)=P(B)\,P(A|B)$$
 
 Bayes, yeni bilgi gelince inancını ne kadar değiştirmen gerektiğini söyler. İstenmeyen e-posta süzgeçleri uzun süre tam olarak bununla çalıştı.`],
  o:[{s:r`Torbada $3$ kırmızı, $2$ mavi top var. Geri koymadan iki top çekiliyor. İkisinin de kırmızı olma olasılığı?`,c:[r`İlki kırmızı: $\frac35$.`,r`Artık torbada $4$ top, $2$ si kırmızı: $\frac24$.`,r`$\frac35\cdot\frac12=\frac3{10}$.`]},
- {s:r`Ürünlerin $\%60$ ını A makinesi ($\%2$ bozuk), $\%40$ ını B ($\%5$ bozuk) yapıyor. Eline bozuk bir ürün geldi. B’den gelmiş olma olasılığı?`,c:[r`$1000$ ürün düşün: A dan $600$, $12$ si bozuk. B den $400$, $20$ si bozuk.`,r`Toplam $32$ bozuk ürün var.`,r`$\frac{20}{32}=\frac58$. B daha az üretiyor ama bozukların çoğu onun.`]}]},
+ {s:r`Ürünlerin $\%60$ ını A makinesi ($\%2$ bozuk), $\%40$ ını B ($\%5$ bozuk) yapıyor. Eline bozuk bir ürün geldi. B’den gelmiş olma olasılığı?`,c:[r`$1000$ ürün düşün: A’dan $600$, $12$ si bozuk. B’den $400$, $20$ si bozuk.`,r`Toplam $32$ bozuk ürün var.`,r`$\frac{20}{32}=\frac58$. B daha az üretiyor ama bozukların çoğu onun.`]}]},
 monty:{ n:['Sunucu bilmeseydi?',r`Sunucunun arabanın yerini **bilmesi** her şeydir. Diyelim ki bilmiyor, rastgele bir kapı açtı ve şans eseri keçi çıktı.
 
 Araba sende ($\frac13$): keçi göstermesi kesin. Araba sende değil ($\frac23$): keçi gösterme ihtimali $\frac12$. Yani “keçi çıktı” bilgisiyle:
@@ -47,7 +47,7 @@ $$P(\text{sende})=\frac{\frac13\cdot1}{\frac13\cdot1+\frac23\cdot\frac12}=\frac1
 
 Bu kez değiştirmek fark etmez! Aynı görüntü, farklı olasılık. Bir bilginin değeri, **nasıl elde edildiğine** bağlıdır.`],
  o:[{s:r`$4$ kapı var. Seçiyorsun, sunucu bildiği $1$ boş kapıyı açıyor. Kalan iki kapıdan birine geçersen kazanma olasılığın?`,c:[r`İlk seçimin $\frac14$. Diğerlerinin toplamı $\frac34$.`,r`Boş kapı açılınca $\frac34$, iki kapıya paylaşılır.`,r`$\frac38$. Kalmaktan ($\frac14$) yine iyi.`]},
- {s:r`Bir ailenin iki çocuğu var ve en az birinin kız olduğunu biliyorsun. İkisinin de kız olma olasılığı?`,c:[r`Eş olasılıklı dört durum: KK, KE, EK, EE.`,r`“En az biri kız” bilgisi EE yi siler; üç durum kalır.`,r`$\frac13$. “Büyük çocuk kız” deseydik $\frac12$ olurdu.`]}]},
+ {s:r`Bir ailenin iki çocuğu var ve en az birinin kız olduğunu biliyorsun. İkisinin de kız olma olasılığı?`,c:[r`Eş olasılıklı dört durum: KK, KE, EK, EE.`,r`“En az biri kız” bilgisi EE’yi siler; üç durum kalır.`,r`$\frac13$. “Büyük çocuk kız” deseydik $\frac12$ olurdu.`]}]},
 istatistik:{ n:['Ortalama neyi en küçük yapar?',r`Verileri tek bir $m$ sayısıyla özetleyeceksin. Hataların **karelerinin** toplamını en küçük yapmak istersen:
 
 $$\sum(x_i-m)^2\;\text{nin türevi}\;-2\sum(x_i-m)=0\;\Rightarrow\;m=\bar x$$

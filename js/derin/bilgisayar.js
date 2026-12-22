@@ -11,12 +11,12 @@ kapi:{ n:['Tek bir kapıdan bütün bilgisayar',r`**VE-DEĞİL** (NAND): ikisi d
 
 DEĞİL: iki girişine aynı şeyi ver. $A\,\text{nand}\,A=\neg A$.
 
-VE: NAND ın sonucunu DEĞİL den geçir.
+VE: NAND’ın sonucunu DEĞİL’den geçir.
 
 VEYA: De Morgan’dan $A\lor B=\neg(\neg A\land\neg B)$, yani $(\neg A)\,\text{nand}\,(\neg B)$.
 
 Fabrikanın tek bir parçayı kusursuz üretmesi yeter. $1969$’da Ay’a inen Apollo’nun yön bilgisayarı da tek tip kapıdan (NOR) kurulmuştu.`],
- o:[{s:r`$A\oplus B$ (XOR) yi VE, VEYA ve DEĞİL ile yaz.`,c:[r`“İkisi farklı”: biri var öbürü yok.`,r`$(A\land\neg B)\lor(\neg A\land B)$.`,r`Eşdeğeri: $(A\lor B)\land\neg(A\land B)$: en az biri, ama ikisi birden değil.`]},
+ o:[{s:r`$A\oplus B$ (XOR)’yi VE, VEYA ve DEĞİL ile yaz.`,c:[r`“İkisi farklı”: biri var öbürü yok.`,r`$(A\land\neg B)\lor(\neg A\land B)$.`,r`Eşdeğeri: $(A\lor B)\land\neg(A\land B)$: en az biri, ama ikisi birden değil.`]},
  {s:r`$a=5$, $b=3$. Sırayla $a\leftarrow a\oplus b$, $b\leftarrow a\oplus b$, $a\leftarrow a\oplus b$ yapılıyor. Sonuç?`,c:[r`$101\oplus011=110$: $a=6$.`,r`$110\oplus011=101$: $b=5$.`,r`$110\oplus101=011$: $a=3$.`,r`$a=3,\;b=5$. Üçüncü bir kutu kullanmadan yer değiştirdiler; çünkü $x\oplus y\oplus y=x$.`]}]},
 algoritma:{ n:[r`Karşılaştırarak sıralamada $n\log n$ neden aşılamaz?`,r`$n$ farklı kartın $n!$ dizilişi vardır ve senin algoritman hepsini ayırt etmek zorunda. Her “hangisi büyük?” sorusu iki cevap verir; $k$ soruyla en çok $2^k$ durum ayrılır.
 

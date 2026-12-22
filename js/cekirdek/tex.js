@@ -95,7 +95,7 @@ function cevir(src){
   return dizi(null);
 }
 const bellek=new Map();
-SZ.tex=function(s,blok){ const a=(blok?'B':'S')+s; if(!bellek.has(a)){ let ic; try{ ic=cevir(s).replace(/^<mo>(?=[=≈⇒→≤≥≠≡∈⊂]|&[lg]t;)/,'<mo lspace="0em">');}catch(e){ ic=`<mtext>${ka(s)}</mtext>`; } bellek.set(a,`<math${blok?' display="block"':''} class="${blok?'mb':'ms'}"><mrow>${ic}</mrow></math>`); } return bellek.get(a); };
+SZ.tex=function(s,blok){ const a=(blok?'B':'S')+s; if(!bellek.has(a)){ let ic; try{ ic=cevir(s).replace(/^<mo>(?=[=≈⇒→≤≥≠≡∈⊂]|&[lg]t;)/,'<mo lspace="0em">').replace(/^<mo lspace="0em">([^<]*<\/mo>)$/,'<mo lspace="0em" rspace="0em">$1');}catch(e){ ic=`<mtext>${ka(s)}</mtext>`; } bellek.set(a,`<math${blok?' display="block"':''} class="${blok?'mb':'ms'}"><mrow>${ic}</mrow></math>`); } return bellek.get(a); };
 SZ.texB=s=>SZ.tex(s,true);
 /* uzun formülü en dıştaki işaretlerden böler (=, ≈, ⇒, <, \quad; parça hâlâ uzunsa +, −): dar ekranda satıra iner, hiçbir parçası gizlenmez */
 { const L1=/^(approx|Rightarrow|implies|Leftrightarrow|to|rightarrow|leftarrow|le|leq|ge|geq|ne|neq|equiv)$/,L2=/^(pm|mp|lor|land|vee|wedge|text)$/; const boy=x=>x.replace(/\\(sin|cos|tan|cot|log|lim|int|sum)/g,'xxx').replace(/\\(d?frac|left|right|text|sqrt|,|;|!|:)/g,'').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}^_\s]/g,'').length;

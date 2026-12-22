@@ -100,7 +100,7 @@ d('kesir',{ merak:'Yarım pizza ile üçte bir pizzayı birleştirince neden $\\
  dikkat:r`$\frac12+\frac13=\frac25$ yazmak. $\frac25$ yarımdan **küçük**; yarıma bir şey ekleyip yarımdan küçük sonuç bulamazsın. Sonucun büyüklüğünü hep yokla.`,
  nerede:'Yemek tarifi ölçekleri, müzikte nota süreleri, tapuda hisse payı.',
  soru:[R=>{const b=R.t(2,6),d=R.t(2,6);const a=R.t(1,b-1),c=R.t(1,d-1);const v=a/b+c/d;return{q:r`$\frac{${a}}{${b}}+\frac{${c}}{${d}}$ (kesir olarak yazabilirsin, örneğin 5/6)`,c:v,gost:`$${SZ.kes(a*d+b*c,b*d)}$`,a:[r`Ortak payda $${SZ.ekok(b,d)}$.`,r`$\frac{${a*SZ.ekok(b,d)/b}+${c*SZ.ekok(b,d)/d}}{${SZ.ekok(b,d)}}=${SZ.kes(a*d+b*c,b*d)}$`]};},
-  R=>{const b=R.t(2,7),d=R.t(2,7),a=R.t(1,b),c=R.t(1,d);return{q:r`$\frac{${a}}{${b}}\cdot\frac{${c}}{${d}}$`,c:a*c/b/d,gost:`$${SZ.kes(a*c,b*d)}$`,a:[r`Pay ile pay, payda ile payda: $\frac{${a*c}}{${b*d}}=${SZ.kes(a*c,b*d)}$`]};},
+  R=>{const b=R.t(2,7),d=R.t(2,7),a=R.t(1,b),c=R.t(1,d);return{q:r`$\frac{${a}}{${b}}\cdot\frac{${c}}{${d}}$`,c:a*c/b/d,gost:`$${SZ.kes(a*c,b*d)}$`,a:[r`Pay ile pay, payda ile payda: $\frac{${a*c}}{${b*d}}${SZ.ebob(a*c,b*d)>1?'='+SZ.kes(a*c,b*d):''}$`]};},
   R=>{const n=R.t(2,6),d=R.t(2,8);return{q:r`$${n}\div\frac{1}{${d}}$`,c:n*d,ipucu:`$${n}$ bütünün içinde kaç tane $\\frac{1}{${d}}$ var?`,a:[`Her bütünde $${d}$ tane var, $${n}$ bütünde $${n*d}$ tane.`]};},
   R=>{const s=R.t(3,8)*12;const p=R.s([[2,3],[3,4],[5,6],[1,4]]);return{q:r`$${s}$ sayısının $\frac{${p[0]}}{${p[1]}}$ i kaçtır?`,c:s*p[0]/p[1],a:[`Önce parçaya böl: $${s}\\div${p[1]}=${s/p[1]}$`,`Sonra pay kadar al: $${s/p[1]}\\cdot${p[0]}=${s*p[0]/p[1]}$`]};}] });
 
