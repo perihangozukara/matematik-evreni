@@ -44,6 +44,7 @@ SZ.dersSayfa=function(kok,e,d){
   const yol=e.id+'/'+d.id,ic=SZ.dersler[yol]; const i=e.dersler.indexOf(d),on=e.dersler[i-1],so=e.dersler[i+1]; SZ.kayit.ziyaret(yol);
   const bas=h('header.ders-bas',h('h1',d.ad)); if(!ic){ kok.append(h('div.sayfa.ders',h('div.kap',bas,h('p','Bu durak yüklenemedi. Sayfayı yenilemeyi dene.')))); return; }
   bas.append(h('p.merak',{m:ic.merak})); if(d.on.length) bas.append(h('p.on-bilgi','Önce şunları bilmek işini kolaylaştırır: ',d.on.map((o,k)=>[k?', ':'',h('a',{href:'#/'+o},SZ.dersBilgi(o).ad)])));
+  SZ.filmBul(yol).forEach(f=>bas.append(h('a.film-serit',{href:'#/sinema/'+f.id+'?o=1'},h('i',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>'}),h('span',h('small','Bir dakikalık film'),f.ad))));
   const sahne=h('div.sahne'),an=h('div.anlatim');
   (ic.adim||[]).forEach(([b,t])=>an.append(h('section',b?h('h2',{m:b}):null,...String(t).split('\n\n').map(p=>/^\$\$/.test(p)?h('div.bolk',{html:SZ.texBol(p.replace(/^\$\$|\$\$$/g,''),true)}):h('p',{m:p})))));
   if(ic.formul) an.append(h('section',h('h2','Aklında kalsın'),h('div.formul',{html:[].concat(ic.formul).map(f=>'<div class="bolk">'+SZ.texBol(f,true)+'</div>').join('')})));

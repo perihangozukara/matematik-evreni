@@ -127,5 +127,28 @@ E('laboratuvar','Laboratuvar','Her düzey','Sorunu yaz, adım adım çöz. Her f
 SZ.evren=id=>SZ.evrenler.find(e=>e.id===id);
 SZ.dersBilgi=yol=>{ const [e,d]=yol.split('/'); const ev=SZ.evren(e); return ev&&ev.dersler.find(x=>x.id===d); };
 SZ.tumDersler=()=>SZ.evrenler.flatMap(e=>e.dersler.map(d=>({...d,yol:e.id+'/'+d.id,evren:e})));
+/* Sinema: afis = [sahne, ilerleme] */
+SZ.filmListe=[
+ ['eksi','Eksi çarpı eksi neden artı?','Ezber değil: bir örüntü ve iki yarım tur.','sayilar/negatif','Temel',4,.9],
+ ['sifir','Sıfıra neden bölünmez?','On iki elma, sıfırarlı gruplar ve kaçan bir eğri.','sayilar/bolme','Temel',3,.62],
+ ['gauss','Çocuk Gauss’un hilesi','1’den 100’e kadar toplamak, tek satırda.','cebir/dizi','Temel',4,.99],
+ ['asal','Asallar bitmez','Öklid’in 2300 yıllık ispatı.','sayilar/asal','Temel',0,.99],
+ ['pisagor','Pisagor’un hareketli ispatı','Dört üçgeni kaydır, teorem ortaya çıksın.','geometri/pisagor','Temel',3,.4],
+ ['daire','Dairenin alanı','Bir pastayı dikdörtgene çevirmek.','geometri/cember','Temel',2,.5],
+ ['kokiki','√2 neden kesir olamaz?','İki kareyi üst üste koy, çelişkiyi gör.','dusunme/celiski','Orta',3,.6],
+ ['sinus','Çemberden dalgaya','Sinüs aslında dönen bir noktanın gölgesi.','trigonometri/dalga','Orta',1,.8],
+ ['monty','Üç kapı bilmecesi','Kapını değiştirmeli misin?','olasilik/monty','Orta',1,.6],
+ ['bayes','Test pozitif çıktı','Korkmadan önce bin kişiye bak.','olasilik/kosullu','Orta',3,.75],
+ ['e','e sayısı nereden çıktı?','Bir lira, yüzde yüz faiz ve sabırsız bir banka.','fonksiyonlar/ustel','Orta',2,.98],
+ ['seri','Sonsuz tane sayıyı toplamak','Hiç bitmeyen bir toplamın sonucu: bir.','analiz/seri','Orta',1,.85],
+ ['turev','Tam şu anki hız','Türev, yaklaşan iki noktanın hikâyesi.','analiz/turev','İleri',2,.45],
+ ['integral','Alan ile hızın sırrı','Türev ile integral neden birbirinin tersi?','analiz/temel','İleri',3,.6],
+ ['matris','Matris uzayı nasıl büker?','İki oku taşı, bütün düzlem peşinden gelsin.','lineer/matris','İleri',3,.6],
+ ['euler','En güzel eşitlik','e, i, π, 1 ve 0 nasıl bir araya geldi?','lineer/karmasik','İleri',2,.62],
+ ['fourier','Her şekil bir dalgadır','Dönen çemberler köşeli bir dalga çiziyor.','trigonometri/fourier','İleri',2,.6],
+ ['cantor','Büyük sonsuz, küçük sonsuz','Cantor’un köşegeni: listeye sığmayan sayı.','dusunme/cantor','İleri',3,.45]
+].map(([id,ad,soz,ders,duzey,s,u])=>({id,ad,soz,ders,duzey,afis:[s,u]}));
+SZ.filmBul=yol=>SZ.filmListe.filter(f=>f.ders===yol);
+SZ.filmBetik=['js/ozel/sinema.js','js/film/temel.js','js/film/ileri.js'];
 SZ.uzayTema=T(true,'#070B18','#101830','#EEF2FF','#98A5CC','#FFC95C','#6FB3FF','#FF8FB0');
 })();

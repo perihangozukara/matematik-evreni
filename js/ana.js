@@ -16,15 +16,16 @@ let yer,ses,tek;
 SZ.ustTazele=()=>{ const n=SZ.kayit.bekleyen().length; tek.hidden=!n; tek.textContent=n; tek.title=n+' ders tekrar bekliyor'; };
 addEventListener('scroll',()=>ust.classList.toggle('dolu',scrollY>20&&!SZ.$('.uzay')),{passive:true});
 
+SZ.araclar=[['sinema','Sinema','Büyük fikirler, birer dakikalık filmlerde'],['islem','İşlem atölyesi','Kendi işlemini yaz, elle nasıl yapıldığını izle'],['kagit','Çalışma kâğıdı','Konu seç, soruları yazdır'],['coz','Soru çöz','Denklem, problem, türev, integral'],['harita','Kavram haritası','Hangi konu hangisine dayanıyor?'],['seviye','Seviye belirleme','On iki soruda başlangıç noktan'],['defter','Seyir defteri','İlerlemen ve tekrarların']];
 /* örtü pencere */
 SZ.pencere=function(ic){ const once=document.activeElement; const kapa=()=>{ o.remove(); removeEventListener('keydown',tus); once&&once.focus&&once.focus(); }; const tus=e=>{ if(e.key==='Escape'){ e.stopPropagation(); kapa(); } }; const p=h('div.pencere',{role:'dialog','aria-modal':'true',tabindex:-1},h('button.dg.kapa',{type:'button',onclick:kapa},'Kapat'),ic); const o=h('div.ortu.kaydirilir',{onclick:e=>{ if(e.target===o) kapa(); }},p); document.body.append(o); addEventListener('keydown',tus); p.focus(); addEventListener('hashchange',()=>o.isConnected&&kapa(),{once:true}); return kapa; };
-function menu(){ SZ.temaUygula2=null; SZ.pencere([h('h2',{stil:{fontSize:'clamp(1.6rem,3.4vw,2.4rem)'}},'Nereye inelim?'),h('div.gz-liste',SZ.evrenler.map(e=>h('a',{href:'#/'+e.id},SZ.gezegenResim(e.id,56),h('span',h('b',e.ad),h('small',e.duzey+(e.dersler.length?` · ${e.dersler.length} durak`:''))))))]); }
+function menu(){ SZ.temaUygula2=null; SZ.pencere([h('h2',{stil:{fontSize:'clamp(1.6rem,3.4vw,2.4rem)'}},'Nereye inelim?'),h('div.gz-liste',SZ.evrenler.map(e=>h('a',{href:'#/'+e.id},SZ.gezegenResim(e.id,56),h('span',h('b',e.ad),h('small',e.duzey+(e.dersler.length?` · ${e.dersler.length} durak`:'')))))),h('h2.menu-alt','Gezegenlerin dışında'),h('div.arac-liste',SZ.araclar.map(([y,a,s])=>h('a',{href:'#/'+y},h('b',a),h('small',s))))]); }
 
 /* ana sayfa */
 function ana(i){
   SZ.temaUygula(SZ.uzayTema); const T=SZ.uzayTema; const u=h('div.uzay');
   const gir=h('input',{type:'text',placeholder:'Bir soru yaz: x² − 5x + 6 = 0','aria-label':'Soru yaz ya da konu ara',autocomplete:'off',enterkeyhint:'go'});
-  const met=h('div.uz-metin',h('h1','Sıfırdan sonsuza matematik.'),h('p','Her gezegen bir konu. İçine dal; döndür, sürükle, boz, yeniden kur. Üç yaşındaki de girsin, üniversiteli de.'),h('form.sor',{onsubmit(e){ e.preventDefault(); const v=gir.value.trim(); if(!v){gir.focus();return;} location.hash='#/coz?q='+encodeURIComponent(v); }},gir,h('button.dg.ana',{type:'submit'},'Çöz')),h('div.dg-sira',h('button.dg',{type:'button',onclick:()=>uz&&uz.sec(0)},'Yolculuğa başla'),h('a.dg',{href:'#/seviye'},'Nereden başlamalıyım?')));
+  const met=h('div.uz-metin',h('h1','Sıfırdan sonsuza matematik.'),h('p','Her gezegen bir konu. İçine dal; döndür, sürükle, boz, yeniden kur. Üç yaşındaki de girsin, üniversiteli de.'),h('form.sor',{onsubmit(e){ e.preventDefault(); const v=gir.value.trim(); if(!v){gir.focus();return;} location.hash='#/coz?q='+encodeURIComponent(v); }},gir,h('button.dg.ana',{type:'submit'},'Çöz')),h('div.dg-sira',h('button.dg',{type:'button',onclick:()=>uz&&uz.sec(0)},'Yolculuğa başla'),h('a.dg',{href:'#/sinema'},'Film izle'),h('a.dg',{href:'#/seviye'},'Nereden başlamalıyım?')));
   const pan=h('div.uz-panel',{'aria-live':'polite'}); const nok=SZ.evrenler.map((e,k)=>h('li',h('button',{type:'button','aria-label':e.ad,title:e.ad,onclick:()=>uz&&uz.sec(k)},h('i',{stil:{'--r':e.tema.koyu||e.id!=='x'?e.tema.a1:e.tema.zemin}}))));
   const yol=h('div.uz-yol',h('span','Temel'),h('ol',nok),h('span','İleri'));
   u.append(met,pan,yol); kok.append(u);
@@ -36,20 +37,20 @@ function ana(i){
 function perde(renk,f){ const p=h('div.perde',{stil:{'--pr':renk,'--x':innerWidth/2+'px','--y':innerHeight/2+'px'}}); document.body.append(p); void p.offsetWidth; p.classList.add('ac'); setTimeout(()=>{ f(); setTimeout(()=>{ p.classList.add('git'); setTimeout(()=>p.remove(),520); },120); },SZ.azHareket()?10:720); }
 
 /* yönlendirme */
-const OZEL={harita:'js/ozel/harita.js',defter:'js/ozel/defter.js',seviye:'js/ozel/defter.js',coz:'js/ozel/laboratuvar.js'};
+const OZEL={sinema:SZ.filmBetik,islem:'js/ozel/islem.js',kagit:'js/ozel/kagit.js',harita:'js/ozel/harita.js',defter:'js/ozel/defter.js',seviye:'js/ozel/defter.js',coz:'js/ozel/laboratuvar.js'};
 async function git(){
   const [y,q='']=location.hash.replace(/^#\/?/,'').split('?'); const par=new URLSearchParams(q); const [a,b]=y.split('/').filter(Boolean).map(decodeURIComponent); const bu=git.no=(git.no||0)+1;
   kapanis.forEach(f=>{try{f();}catch(e){console.error(e);}}); kapanis=[]; SZ.bosalt(kok); scrollTo({top:0,behavior:'instant'}); ust.classList.remove('dolu'); if(window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.ortu').forEach(o=>o.remove());
   document.body.classList.toggle('icerde',!!a); SZ.ustTazele();
   if(!a){ document.title='Sonsuz · Matematik Evreni'; const g=par.get('g')||(onceki&&SZ.evren(onceki)?onceki:null); onceki=null; ana(g?SZ.evrenler.findIndex(e=>e.id===g):-1); return; }
   const yuk=h('div.yukle',{role:'status','aria-label':'Yükleniyor'},h('i'));
-  const e=SZ.evren(a); onceki=e?a:null; const T=e?e.tema:SZ.uzayTema; SZ.temaUygula(T); yer.textContent=e?e.ad:({harita:'Kavram haritası',defter:'Seyir defteri',seviye:'Seviye belirleme',coz:'Soru çöz'}[a]||''); yer.href=e?(b?'#/'+a:'#/?g='+a):'#/';
+  const e=SZ.evren(a); onceki=e?a:null; const T=e?e.tema:SZ.uzayTema; SZ.temaUygula(T); yer.textContent=e?e.ad:({harita:'Kavram haritası',defter:'Seyir defteri',seviye:'Seviye belirleme',coz:'Soru çöz',sinema:'Sinema',islem:'İşlem atölyesi',kagit:'Çalışma kâğıdı'}[a]||''); yer.href=e?(b?'#/'+a:'#/?g='+a):'#/';
   if(!e&&!OZEL[a]){ kok.append(h('div.kap',{stil:{paddingTop:'140px'}},h('h1','Bu koordinatta gezegen yok.'),h('p',{stil:{marginTop:'20px'}},h('a.dg.ana',{href:'#/'},'Galaksiye dön')))); return; }
   kok.append(yuk); const betik=e?(e.ozel?'js/ozel/'+e.ozel+'.js':'js/dersler/'+a+'.js'):OZEL[a];
   try{ await SZ.yukle(betik); }catch(x){ if(bu!==git.no) return; SZ.bosalt(kok).append(h('div.kap',{stil:{paddingTop:'140px'}},h('h1','Bağlantı koptu.'),h('p','Bu bölüm yüklenemedi. İnternetini kontrol edip tekrar dene.'),h('button.dg.ana',{type:'button',onclick:git},'Tekrar dene'))); return; }
   if(bu!==git.no) return; yuk.remove();
   if(e&&!e.ozel){ const d=b&&e.dersler.find(x=>x.id===b); document.title=(d?d.ad+' · ':'')+e.ad+' · Sonsuz'; d?SZ.dersSayfa(kok,e,d):SZ.evrenSayfa(kok,e); }
-  else { document.title=(e?e.ad:yer.textContent)+' · Sonsuz'; SZ.ozel[e?a:a](kok,b,par,e); }
+  else { document.title=(e?e.ad:yer.textContent)+' · Sonsuz'; SZ.ozel[a](kok,b,par,e); }
   if(git.no>1) kok.focus({preventScroll:true});
 }
 addEventListener('hashchange',git); git();
