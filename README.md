@@ -7,6 +7,7 @@ Sıfırdan ileri düzeye, Türkçe ve etkileşimli bir matematik evreni. Her gez
 - **18 gezegen, 100 ders.** Sayılar, cebir, geometri, fonksiyonlar, trigonometri, olasılık, mantık, analiz, lineer cebir, matematiğin bilgisayardaki yeri, doğa ve kaos.
 - **Derine in.** Her dersin sonunda bir neden ya da ispat, ardından adım adım açılan iki zor örnek.
 - **İspat kütüphanesi.** 177 adım adım ispat, 57’si canlı şekilli: 100 dersin, Tarih Müzesi’ndeki 42 olayın ve 34 hipotezin her biri için. Her ispatta “Hipotez (verilen)” ve “Hüküm (gösterilecek)” ayrı yazılır, adımların nedeni istenince açılır.
+- **İspat oyunu.** 177 ispatın karışık adımlarını sıraya diz ya da 74 bozuk ispattaki hatayı bul: 47’si gerçek ispatların içine gizlendi, 27’si ünlü sahte ispat. Birden çok doğru sıra varsa hepsi kabul edilir.
 - **Hipotezler.** 34 hipotez: ispatlanan, çürütülen, bağımsız olan ve hâlâ açık olanlar; bir kısmında karşı örnek avı. Açık olanlara ispat uydurulmaz, yalnız bugün kanıtlanabilen parça gösterilir.
 - **Sinema.** 18 kısa matematik filmi; tarayıcıda çizilir, durdurulup geri sarılır, istenirse sesli okunur.
 - **İşlem atölyesi.** Dört işlem kareli kâğıtta, elde ve onluk bozma gösterilerek; ondalıklı sayılar dahil.
@@ -41,10 +42,10 @@ Dosyalar değişince iki yerde sürüm artırılır: `js/cekirdek/yardimci.js` i
 | `js/evrenler.js` | Gezegen ve ders listesi, dersler arası bağlar, renkler |
 | `js/dersler/` | Derslerin anlatımı, sahneleri ve soru üreteçleri |
 | `js/derin/` | “Derine in” bölümleri |
-| `js/ispat.js`, `js/ispat/` | İspat okuyucusu ve ispat metinleri |
+| `js/ispat.js`, `js/ispat/` | İspat okuyucusu, ispat metinleri; `oyun.js`: adımların bağlılığı ve bozuk ispatlar |
 | `js/film/` | Sinema filmleri |
 | `sw.js`, `manifest.webmanifest`, `simge/` | İnternetsiz kullanım, uygulama simgeleri, paylaşım görseli |
-| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, YKS, oyunlar, minikler, tarih, hipotezler, ispat kütüphanesi, laboratuvar, harita, defter |
+| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, YKS, oyunlar, minikler, tarih, hipotezler, ispat kütüphanesi, ispat oyunu, laboratuvar, harita, defter |
 | `js/cozucu.js` | Soru çözücü |
 
 ## Güncel kalması gereken yer

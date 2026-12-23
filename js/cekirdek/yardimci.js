@@ -1,7 +1,7 @@
 /* SONSUZ · Matematik Evreni — çekirdek yardımcılar */
 (function(){
 'use strict';
-const SZ = window.SZ = { surum:'1.2.1', dersler:{}, ozel:{}, evrenler:[] };
+const SZ = window.SZ = { surum:'1.3.0', dersler:{}, ozel:{}, evrenler:[] };
 
 /* ---------- DOM ---------- */
 // h('div.kart#id', {onclick}, çocuklar...)
@@ -37,7 +37,7 @@ SZ.hex=c=>{ c=c.slice(1); return parseInt(c.length===3?c.replace(/./g,'$&$&'):c,
   SZ.ekli=function(tex,s){ const m=EK.exec(s); if(!m) return s; const bos=m[2]===' '; if(bos&&/^d[ea]$/.test(m[3])) return s; let e=m[3]; const k=/^-?\\d?frac(\d|\{\d+\})(\d|\{\d+\})$/.exec(tex.trim()),n=SAYI.exec(tex.trim()); if(!/\\circ$/.test(tex.trim())){ if(k) e=SZ.ek(k[1].replace(/[{}]/g,''),e); else if(n) e=SZ.ek(n[2]||n[1].replace(/\./g,''),e); } return (m[1]||'')+'’'+e+s.slice(m[0].length); };
 }
 /* formül, önündeki parantez ve ardındaki ek/noktalama aynı satırda kalır */
-const BIR=/([(“]*)(<math class="ms">(?:(?!<\/math>)[^])*<\/math>)((?:<\/span>)?)((?:’[a-zçğıöşü]+)?[).,:;!?”…]*)/g;
+const BIR=/([(“]*)(<math class="ms">(?:(?!<\/math>)[^])*<\/math>)((?:<\/span>)?)((?:(?:’|\u2060?\u2011)[a-zçğıöşü]+)?[).,:;!?”…]*)/g;
 SZ.metin = function(s){
   if(s==null) return '';
   let on='';
@@ -116,7 +116,7 @@ SZ.kayit={
   bekleyen(){ const b=bugun(); return Object.keys(kayit.ders).filter(i=>kayit.ders[i].t&&kayit.ders[i].g<=b); },
   evren(e){ const t=e.dersler.length; return t? e.dersler.filter(d=>this.bitti(e.id+'/'+d.id)).length/t : 0; },
   rekor(ad,p,az){ const e=kayit.oyun[ad]; if(e==null||(az?p<e:p>e)){ kayit.oyun[ad]=p; yaz(); return true; } return false; },
-  sifirla(){ ['ders','oyun','gun'].forEach(k=>kayit[k]={}); yaz(); }
+  sifirla(){ ['ders','oyun','gun','ispat','io'].forEach(k=>kayit[k]={}); yaz(); }
 };
 
 /* ---------- ses: Web Audio ile üretilir, dosya yok ---------- */

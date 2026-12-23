@@ -157,6 +157,6 @@ SZ.ozel.oyunlar=function(kok,alt,par,e){
   const T=e.tema,kp=f=>SZ.sayfaKapanis(f),IDL=Object.keys(OY);
   if(alt&&OY[alt]){ const o=OY[alt],i=IDL.indexOf(alt),al=h('div.kutu'); kok.append(h('div.sayfa',h('div.kap',{stil:{paddingTop:'calc(var(--ust) + 26px)',paddingBottom:'80px'}},h('div.ders-bas',h('h1',o.ad),h('p.merak',o.ne)),al,h('div.iki',{stil:{marginTop:'34px'}},h('div',h('h2',{stil:{fontSize:'1.5rem',marginBottom:'10px'}},'İçinde saklı matematik'),h('p',{m:o.mat})),h('div',h('h2',{stil:{fontSize:'1.5rem',marginBottom:'10px'}},'Öbür oyunlar'),h('div.baglar',IDL.filter(k=>k!==alt).map(k=>h('a',{href:'#/oyunlar/'+k},OY[k].ad)))))))); o.kur(al,T,kp); return; }
   const l=h('div.oy-galeri'); IDL.forEach(k=>{ const o=OY[k],y=h('div.oy-on'); l.append(h('a',{href:'#/oyunlar/'+k},y,h('h2',o.ad),h('p',o.ne))); SZ.tuval(y,{oran:16/9,canli:true,ciz(g,w,b,t){ g.fillStyle='#160A38'; g.fillRect(0,0,w,b); o.on(g,w,b,SZ.azHareket()?1.4:t,T); }},kp); });
-  kok.append(h('div.sayfa',SZ.evrenHero(e),h('section.bol',h('div.kap',l)),h('div.kap',{stil:{paddingBottom:'80px'}},SZ.altBilgi(e))));
+  kok.append(h('div.sayfa',SZ.evrenHero(e),h('section.bol',h('div.kap',l,h('div.serit-sira',{stil:{marginTop:'34px'}},SZ.ispatOyunSerit()))),h('div.kap',{stil:{paddingBottom:'80px'}},SZ.altBilgi(e))));
 };
 })();
