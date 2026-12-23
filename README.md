@@ -6,6 +6,8 @@ Sıfırdan ileri düzeye, Türkçe ve etkileşimli bir matematik evreni. Her gez
 
 - **18 gezegen, 100 ders.** Sayılar, cebir, geometri, fonksiyonlar, trigonometri, olasılık, mantık, analiz, lineer cebir, matematiğin bilgisayardaki yeri, doğa ve kaos.
 - **Derine in.** Her dersin sonunda bir neden ya da ispat, ardından adım adım açılan iki zor örnek.
+- **İspat kütüphanesi.** 177 adım adım ispat, 57’si canlı şekilli: 100 dersin, Tarih Müzesi’ndeki 42 olayın ve 34 hipotezin her biri için. Her ispatta “Hipotez (verilen)” ve “Hüküm (gösterilecek)” ayrı yazılır, adımların nedeni istenince açılır.
+- **Hipotezler.** 34 hipotez: ispatlanan, çürütülen, bağımsız olan ve hâlâ açık olanlar; bir kısmında karşı örnek avı. Açık olanlara ispat uydurulmaz, yalnız bugün kanıtlanabilen parça gösterilir.
 - **Sinema.** 18 kısa matematik filmi; tarayıcıda çizilir, durdurulup geri sarılır, istenirse sesli okunur.
 - **İşlem atölyesi.** Dört işlem kareli kâğıtta, elde ve onluk bozma gösterilerek; ondalıklı sayılar dahil.
 - **Çalışma kâğıdı.** Konu seç, yazdır: cevap anahtarı ayrı sayfada. Aynı kâğıt numarası hep aynı soruları getirir.
@@ -39,11 +41,12 @@ Dosyalar değişince iki yerde sürüm artırılır: `js/cekirdek/yardimci.js` i
 | `js/evrenler.js` | Gezegen ve ders listesi, dersler arası bağlar, renkler |
 | `js/dersler/` | Derslerin anlatımı, sahneleri ve soru üreteçleri |
 | `js/derin/` | “Derine in” bölümleri |
+| `js/ispat.js`, `js/ispat/` | İspat okuyucusu ve ispat metinleri |
 | `js/film/` | Sinema filmleri |
 | `sw.js`, `manifest.webmanifest`, `simge/` | İnternetsiz kullanım, uygulama simgeleri, paylaşım görseli |
-| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, YKS, oyunlar, minikler, tarih, laboratuvar, harita, defter |
+| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, YKS, oyunlar, minikler, tarih, hipotezler, ispat kütüphanesi, laboratuvar, harita, defter |
 | `js/cozucu.js` | Soru çözücü |
 
 ## Güncel kalması gereken yer
 
-Kara Delik sayfasındaki durum bilgileri **22 Aralık 2026** tarihlidir. Riemann hipotezi ve Navier–Stokes ile ilgili gelişmeler sürüyor; `js/ozel/cozulmemis.js` ara ara gözden geçirilmeli.
+Kara Delik sayfasındaki durum bilgileri **22 Aralık 2026** tarihlidir. Riemann hipotezi ve Navier–Stokes ile ilgili gelişmeler sürüyor; `js/ozel/cozulmemis.js` ara ara gözden geçirilmeli. Hipotezler sayfasındaki “Bugünkü durum” yazıları **23 Aralık 2026** tarihlidir (`js/ozel/hipotez.js`, `TARIH`).

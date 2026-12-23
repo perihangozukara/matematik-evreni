@@ -1,7 +1,7 @@
 /* SONSUZ · Matematik Evreni — çekirdek yardımcılar */
 (function(){
 'use strict';
-const SZ = window.SZ = { surum:'1.1', dersler:{}, ozel:{}, evrenler:[] };
+const SZ = window.SZ = { surum:'1.2', dersler:{}, ozel:{}, evrenler:[] };
 
 /* ---------- DOM ---------- */
 // h('div.kart#id', {onclick}, çocuklar...)
@@ -25,7 +25,9 @@ SZ.h = function(sec, oz, ...coc){
 SZ.$ = (s,k)=> (k||document).querySelector(s);
 SZ.bosalt = el=>{ while(el.firstChild) el.removeChild(el.firstChild); return el; };
 
-/* metin: **kalın**, $tex$, satır sonu */
+/* '#rgb' ya da '#rrggbb' → 24 bitlik sayı */
+SZ.hex=c=>{ c=c.slice(1); return parseInt(c.length===3?c.replace(/./g,'$&$&'):c,16); };
+/* metin: **kalın** (içinde formül de olabilir), $tex$, satır sonu */
 /* sayıdan ya da formülden sonra gelen ek: kesme işareti ve (sayılarda) ünlü uyumu */
 { const SES=[['ı',0,0],['i',0,0],['i',1,0],['ü',0,1],['ü',0,1],['e',0,1],['ı',1,0],['i',1,0],['i',0,0],['u',0,0]],ON=[,['u',0,0],['i',1,0],['u',0,0],['ı',0,1],['i',1,0],['ı',0,1],['i',0,1],['e',0,0],['a',0,0]];
   const son=s=>{ s=s.replace(/^0+(?=\d)/,''); const n=s.length; if(s[n-1]!=='0'||n===1) return SES[+s[n-1]]; if(s[n-2]!=='0') return ON[+s[n-2]]; if(s[n-3]!=='0'&&n>=3) return ['ü',0,0]; const z=/0+$/.exec(s)[0].length; return z<6?['i',0,0]:z<9?['u',0,0]:['a',0,0]; };
@@ -42,8 +44,8 @@ SZ.metin = function(s){
   return String(s).split(/(\$[^$]+\$)/).map(p=>{
     if(p.length>2 && p[0]==='$' && p[p.length-1]==='$'){ on=p.slice(1,-1); return on.length>18&&SZ.texBol?SZ.texBol(on):SZ.tex(on); }
     if(on) p=SZ.ekli(on,p); on='';
-    return p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
-  }).join('').replace(BIR,(t,a,f,s,e)=>!a&&!e||f.replace(/<[^>]+>/g,'').length>24?t:`<span class="bir">${a}${f}${e}</span>${s}`);
+    return p.replace(/\n/g,'<br>');
+  }).join('').replace(/\*\*([^]+?)\*\*/g,'<b>$1</b>').replace(BIR,(t,a,f,s,e)=>!a&&!e||f.replace(/<[^>]+>/g,'').length>24?t:`<span class="bir">${a}${f}${e}</span>${s}`);
 };
 SZ.kac = s=> String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 

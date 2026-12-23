@@ -16,7 +16,7 @@ const M=SZ.mat={
 const cik=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nokta=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],capraz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nor=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l];};
 SZ.v3={cik,nokta,capraz,nor};
 let zem=[0,0,0]; // yarı saydam renkler sahnenin zeminiyle karıştırılır
-const rgb=SZ.rgb=c=>{ if(Array.isArray(c)) return c; if(c[0]==='r'){ const q=c.match(/[\d.]+/g).map(Number),a=q[3]??1; return [0,1,2].map(i=>q[i]/255*a+zem[i]*(1-a)); } const n=parseInt(c.slice(1),16); return [(n>>16)/255,(n>>8&255)/255,(n&255)/255]; };
+const rgb=SZ.rgb=c=>{ if(Array.isArray(c)) return c; if(c[0]==='r'){ const q=c.match(/[\d.]+/g).map(Number),a=q[3]??1; return [0,1,2].map(i=>q[i]/255*a+zem[i]*(1-a)); } const n=SZ.hex(c); return [(n>>16)/255,(n>>8&255)/255,(n&255)/255]; };
 SZ.rampa=(l,t)=>{ t=SZ.sikis(t,0,1)*(l.length-1); const i=Math.min(l.length-2,Math.floor(t)),k=t-i,a=rgb(l[i]),b=rgb(l[i+1]); return [0,1,2].map(j=>a[j]+(b[j]-a[j])*k); };
 
 SZ.program=function(gl,vs,fs){ const p=gl.createProgram(); [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,s])=>{ const k=gl.createShader(t); gl.shaderSource(k,'#version 300 es\nprecision highp float;\n'+s); gl.compileShader(k); if(!gl.getShaderParameter(k,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(k)); gl.attachShader(p,k); }); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); const u={}; const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS); for(let i=0;i<n;i++){ const a=gl.getActiveUniform(p,i).name.replace('[0]',''); u[a]=gl.getUniformLocation(p,a); } return {p,u}; };

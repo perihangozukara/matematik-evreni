@@ -13,7 +13,7 @@ SZ.tuval=function(ust,o,kapat){
   const ro=new ResizeObserver(boy); ro.observe(ust); boy();
   const io=new IntersectionObserver(e=>{a.gorunur=e[0].isIntersecting; a.kirli=true;}); io.observe(c);
   a.yenile=()=>{a.kirli=true;};
-  const dur=SZ.tik((t,dt)=>{ if(!a.gorunur||!(o.canli||a.kirli)) return; a.kirli=false; a.t+=dt; g.setTransform(a.d,0,0,a.d,0,0); g.clearRect(0,0,a.w,a.h); g.lineJoin=g.lineCap='round'; o.ciz(g,a.w,a.h,a.t,dt,a); });
+  const ciz=dt=>{ a.kirli=false; a.t+=dt; g.setTransform(a.d,0,0,a.d,0,0); g.clearRect(0,0,a.w,a.h); g.lineJoin=g.lineCap='round'; o.ciz(g,a.w,a.h,a.t,dt,a); }; a.simdi=()=>ciz(0); const dur=SZ.tik((t,dt)=>{ if(a.gorunur&&(o.canli||a.kirli)) ciz(dt); });
   // işaretçi
   const kon=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*a.w/r.width,(e.clientY-r.top)*a.h/r.height]; };
   let bas=false;
@@ -27,13 +27,13 @@ SZ.tuval=function(ust,o,kapat){
 
 /* ortak çizim yardımcıları */
 const C2=SZ.c2={
-  yazi(g,s,x,y,o={}){ g.save(); g.font=(o.kalin||500)+' '+(o.boy||14)+'px '+(o.aile||YAZI); g.fillStyle=o.renk||'#fff'; g.textAlign=o.hiza||'center'; g.textBaseline=o.taban||'middle'; if(o.arka){ const w=g.measureText(s).width+10,b=(o.boy||14)+8; g.save(); g.fillStyle=o.arka; const x0=o.hiza==='left'?x-5:o.hiza==='right'?x-w+5:x-w/2; C2.kutu(g,x0,y-b/2,w,b,5); g.fill(); g.restore(); } g.fillText(s,x,y); g.restore(); },
+  yazi(g,s,x,y,o={}){ g.save(); g.font=(o.kalin||500)+' '+(o.boy||14)+'px '+(o.aile||YAZI); g.fillStyle=o.renk||'#fff'; g.textAlign=o.hiza||'center'; g.textBaseline=o.taban||'middle'; if(o.arka){ const w=g.measureText(s).width+10,b=(o.boy||14)+8; g.save(); g.fillStyle=o.arka; const x0=o.hiza==='left'?x-5:o.hiza==='right'?x-w+5:x-w/2; C2.kutu(g,x0,y-b/2,w,b,5); g.fill(); g.restore(); } if(o.hale){ g.save(); g.lineJoin='round'; g.strokeStyle=o.hale; g.lineWidth=(o.boy||14)*.34; g.strokeText(s,x,y); g.restore(); } g.fillText(s,x,y); g.restore(); },
   kutu(g,x,y,w,b,r=6){ g.beginPath(); g.roundRect(x,y,w,b,r); },
   ok(g,x1,y1,x2,y2,renk,k=2.5,u=11){ const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1); if(L<.5) return; u=Math.min(u,L*.6); g.save(); g.strokeStyle=g.fillStyle=renk; g.lineWidth=k; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-Math.cos(a)*u*.8,y2-Math.sin(a)*u*.8); g.stroke(); g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-u*Math.cos(a-.42),y2-u*Math.sin(a-.42)); g.lineTo(x2-u*Math.cos(a+.42),y2-u*Math.sin(a+.42)); g.closePath(); g.fill(); g.restore(); },
   cizgi(g,n,renk,k=2,kes){ g.save(); g.strokeStyle=renk; g.lineWidth=k; if(kes) g.setLineDash(kes); g.beginPath(); n.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke(); g.restore(); },
   cokgen(g,n,dolgu,cizgi,k=2){ g.beginPath(); n.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); if(dolgu){g.fillStyle=dolgu;g.fill();} if(cizgi){g.strokeStyle=cizgi;g.lineWidth=k;g.stroke();} },
   daire(g,x,y,r,dolgu,cizgi,k=2){ g.beginPath(); g.arc(x,y,Math.max(0,r),0,7); if(dolgu){g.fillStyle=dolgu;g.fill();} if(cizgi){g.strokeStyle=cizgi;g.lineWidth=k;g.stroke();} },
-  saydam(c,a){ if(c[0]!=='#') return c; const n=parseInt(c.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; },
+  saydam(c,a){ if(c[0]!=='#') return c; const n=SZ.hex(c); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; },
   kar(a,b,t){ const p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16),f=s=>Math.round(((p>>s)&255)*(1-t)+((q>>s)&255)*t); return `rgb(${f(16)},${f(8)},${f(0)})`; }
 };
 

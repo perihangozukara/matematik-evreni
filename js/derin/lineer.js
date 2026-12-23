@@ -47,7 +47,7 @@ $$zw=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\
 
 Parantezler toplam formülleri: $zw=\cos(\alpha+\beta)+i\sin(\alpha+\beta)$. Açılar toplandı.
 
-$z^n=1$ denkleminin $n$ çözümü de bundan görünür: her biri $\frac{360^\circ}n$ döner. Birim çemberde **düzgün $n$-gen** oluşturan noktalar. Cebirin temel teoremi: $n$. dereceden her denklemin karmaşık sayılarda (katlarıyla) tam $n$ kökü vardır.`],
+$z^n=1$ denkleminin $n$ çözümü de bundan görünür: her biri $\frac{360^\circ}n$ döner. Birim çemberde **düzgün $n$⁠‑gen** oluşturan noktalar. Cebirin temel teoremi: $n$. dereceden her denklemin karmaşık sayılarda (katlarıyla) tam $n$ kökü vardır.`],
  o:[{s:r`$(1+i)^8$ kaçtır?`,c:[r`$|1+i|=\sqrt2$, açısı $45^\circ$.`,r`Uzunluk $(\sqrt2)^8=16$, açı $8\cdot45^\circ=360^\circ$.`,r`$16$. Kısa yol: $(1+i)^2=2i$, $(2i)^4=16$.`]},
  {s:r`$z^3=8$ denkleminin bütün köklerini bul.`,c:[r`Uzunluk $2$. Açının üç katı $360^\circ$ nin katı olmalı: $0^\circ,120^\circ,240^\circ$.`,r`$2(\cos120^\circ+i\sin120^\circ)=-1+\sqrt3\,i$.`,r`$2$, $-1+\sqrt3\,i$ ve $-1-\sqrt3\,i$. Eşkenar üçgenin köşeleri.`]}]},
 uzay:{ n:['Vektörel çarpım: bir ok, iki bilgi',r`$\vec u\times\vec v$ hem $\vec u$ ya hem $\vec v$ ye **dik** bir oktur. Uzunluğu $|\vec u||\vec v|\sin\theta$, yani kurdukları paralelkenarın **alanı**.
