@@ -49,4 +49,4 @@ Dosyalar değişince iki yerde sürüm artırılır: `js/cekirdek/yardimci.js` i
 
 ## Güncel kalması gereken yer
 
-Kara Delik sayfasındaki durum bilgileri **22 Aralık 2026** tarihlidir. Riemann hipotezi ve Navier–Stokes ile ilgili gelişmeler sürüyor; `js/ozel/cozulmemis.js` ara ara gözden geçirilmeli. Hipotezler sayfasındaki “Bugünkü durum” yazıları **23 Aralık 2026** tarihlidir (`js/ozel/hipotez.js`, `TARIH`).
+Kara Delik sayfasındaki durum bilgileri **23 Aralık 2026** tarihlidir. Riemann hipotezi ve Navier–Stokes ile ilgili gelişmeler sürüyor; `js/ozel/cozulmemis.js` ara ara gözden geçirilmeli. Hipotezler sayfasındaki “Bugünkü durum” yazıları **23 Aralık 2026** tarihlidir (`js/ozel/hipotez.js`, `TARIH`).
