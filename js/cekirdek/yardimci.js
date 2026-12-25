@@ -1,7 +1,7 @@
 /* SONSUZ · Matematik Evreni — çekirdek yardımcılar */
 (function(){
 'use strict';
-const SZ = window.SZ = { surum:'1.3.0', dersler:{}, ozel:{}, evrenler:[] };
+const SZ = window.SZ = { surum:'1.4.0', dersler:{}, ozel:{}, evrenler:[] };
 
 /* ---------- DOM ---------- */
 // h('div.kart#id', {onclick}, çocuklar...)
@@ -72,6 +72,8 @@ const R = SZ.R = {
   k:a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; },
   n:(a,b)=>{ let x; do x=R.t(a,b); while(x===0); return x; } // sıfırsız
 };
+/* Math.random kısa süreliğine tohumlu üreteçle değişir: numara aynıysa sorular da aynı */
+SZ.tohumla=function(n,f){ const e=Math.random; let a=(n*2654435761)>>>0; Math.random=()=>{ a=(a+0x6D2B79F5)|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; try{ return f(); } finally{ Math.random=e; } };
 SZ.ebob=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
 SZ.ekok=(a,b)=> a/SZ.ebob(a,b)*b;
 SZ.asal=n=>{ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; };
@@ -116,7 +118,7 @@ SZ.kayit={
   bekleyen(){ const b=bugun(); return Object.keys(kayit.ders).filter(i=>kayit.ders[i].t&&kayit.ders[i].g<=b); },
   evren(e){ const t=e.dersler.length; return t? e.dersler.filter(d=>this.bitti(e.id+'/'+d.id)).length/t : 0; },
   rekor(ad,p,az){ const e=kayit.oyun[ad]; if(e==null||(az?p<e:p>e)){ kayit.oyun[ad]=p; yaz(); return true; } return false; },
-  sifirla(){ ['ders','oyun','gun','ispat','io'].forEach(k=>kayit[k]={}); yaz(); }
+  sifirla(){ ['ders','oyun','gun','ispat','io','sinav'].forEach(k=>kayit[k]={}); yaz(); }
 };
 
 /* ---------- ses: Web Audio ile üretilir, dosya yok ---------- */

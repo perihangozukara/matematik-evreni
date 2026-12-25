@@ -55,7 +55,7 @@ function cevir(src){
     return t;
   }
   const ayrac=()=>{ bos(); if(src[i]==='\\'){const k=komut(); return k==='{'?'{':k==='}'?'}':(OP[k]||k);} return src[i++]; };
-  const onek=j=>/(^|[({[=,+<>&|:]|\\(cdot|times|le|ge|ne|to|Rightarrow|div|left\(|quad|approx|in|\\))\s*$/.test(src.slice(0,j))?' form="prefix"':'';
+  const onek=j=>/(^|[({[=,;+<>&|:]|\\(cdot|times|le|ge|ne|to|Rightarrow|div|left\(|quad|approx|in|\\))\s*$/.test(src.slice(0,j))?' form="prefix"':'';
   function atom(){
     bos(); const c=src[i]; if(c==null) return '';
     if(c==='{'){ i++; const r=dizi('}'); i++; return mr(r); }

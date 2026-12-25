@@ -79,6 +79,7 @@ E('dusunme','Mantık Kalesi','Orta','Doğru olduğunu nasıl bilirsin? İspatın
  D('sonsuz','Hilbert Oteli','∞','Dolu otele bir kişi daha.','dusunme/kume'),
  D('cantor','Cantor’un köşegeni','ℵ','Bazı sonsuzluklar daha büyüktür.','dusunme/sonsuz dusunme/celiski'),
  D('polya','Problem çözme sanatı','?','Takılınca ne yapmalı? Polya’nın dört adımı.')]),
+E('lgs','LGS Üssü','8. sınıf','On iki konu, sınırsız özgün soru, süreli deneme. Eksik kalan dersi sana o söyler.',T(false,'#F3EFFF','#FFFFFF','#21163F','#5F5480','#6334D1','#C2410C','#0B7A5C'),[],{ozel:'lgs'}),
 E('yks','YKS Üssü','Sınav','Soru tipini tanı, stratejini seç, sınırsız özgün soruyla dene.',T(false,'#FFF6F8','#FFFFFF','#2B1420','#77535F','#D6145F','#0B6BB5','#2E7D32'),[],{ozel:'yks'}),
 E('analiz','Analiz Zirvesi','İleri','Değişimin ve birikimin matematiği: limit, türev, integral.',T(true,'#2A1030','#3A1942','#FBEAF6','#C59CC4','#F08A24','#D9538F','#4C9BE8'),[
  D('limit','Limit','lim','Yaklaş, yaklaş ama dokunma.','fonksiyonlar/makine'),

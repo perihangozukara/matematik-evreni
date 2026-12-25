@@ -4,7 +4,7 @@
 const h=SZ.h, M=SZ.mat, V3=SZ.v3;
 const N=SZ.evrenler.length, B=.42, R0=3.1;
 // Arşimet sarmalı üzerinde eşit yay aralıkları
-const GZ=(()=>{ let t=0,r=R0; const l=[]; for(let i=0;i<N;i++){ const e=SZ.evrenler[i]; const bo={minik:.62,sayilar:.8,zihin:.66,cebir:.78,geometri:.84,fonksiyonlar:.76,trigonometri:.86,olasilik:.68,dusunme:.78,yks:.84,analiz:.98,lineer:.8,bilgisayar:.82,doga:.92,tarih:.78,cozulmemis:.72,oyunlar:.86,laboratuvar:.8}[e.id]; l.push({e,r:bo,t,p:[r*Math.cos(t+2.2),r*Math.sin(t+2.2),.35*Math.sin(i*1.9)],don:i*1.3,hiz:.09+.05*((i*7)%5)/5,eg:.15+.5*((i*3)%7)/7}); const ds=2.62; t+=ds/r; r=R0+B*t; } return l; })();
+const GZ=(()=>{ let t=0,r=R0; const l=[]; for(let i=0;i<N;i++){ const e=SZ.evrenler[i]; const bo={minik:.62,sayilar:.8,zihin:.66,cebir:.78,geometri:.84,fonksiyonlar:.76,trigonometri:.86,olasilik:.68,dusunme:.78,lgs:.76,yks:.84,analiz:.98,lineer:.8,bilgisayar:.82,doga:.92,tarih:.78,cozulmemis:.72,oyunlar:.86,laboratuvar:.8}[e.id]; l.push({e,r:bo,t,p:[r*Math.cos(t+2.2),r*Math.sin(t+2.2),.35*Math.sin(i*1.9)],don:i*1.3,hiz:.09+.05*((i*7)%5)/5,eg:.15+.5*((i*3)%7)/7}); const ds=2.62; t+=ds/r; r=R0+B*t; } return l; })();
 const HALKA={trigonometri:[1.45,2.05,'#7fe6d8'],fonksiyonlar:[1.35,1.75,'#D7263D'],tarih:[1.4,1.95,'#D9A441'],oyunlar:[1.4,1.62,'#EB5C9E'],lineer:[1.4,1.8,'#7fa8ff']};
 const spir=u=>{ const T0=GZ[N-1].t+2.6; const t=-3.6+u*(T0+3.6); const r=Math.max(0,R0+B*t); return [r*Math.cos(t+2.2),r*Math.sin(t+2.2),0]; };
 

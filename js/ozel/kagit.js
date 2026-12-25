@@ -29,9 +29,7 @@ function coz(kod){ let m;
   const d=SZ.dersBilgi(kod); if(!d) return null;
   return {kod,ad:d.ad,tip:'ders',uret(){ const ic=SZ.dersler[kod]; if(!ic||!ic.soru) return null; const s=R.s([].concat(ic.soru))(R); return {tip:'ders',q:s.q,s:s.s?R.k(s.s.map((x,i)=>({x,d:!i}))):null,c:s.c,gost:s.gost,birim:s.birim,a:s.a||[]}; }};
 }
-/* Math.random kısa süreliğine tohumlu üreteçle değişir: numara aynıysa sorular da aynı */
-function tohumla(n,f){ const e=Math.random; let a=(n*2654435761)>>>0; Math.random=()=>{ a=(a+0x6D2B79F5)|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; try{ return f(); } finally{ Math.random=e; } }
-function uret(ay){ return tohumla(ay.no,()=>{
+function uret(ay){ return SZ.tohumla(ay.no,()=>{
   let k=ay.k.map(coz).filter(Boolean); if(!k.length) return []; if(k.length>ay.n) k=R.k(k).slice(0,ay.n).sort((x,y)=>ay.k.indexOf(x.kod)-ay.k.indexOf(y.kod));
   const l=[],gor=new Set(); k.forEach((t,i)=>{ const kac=floor(ay.n/k.length)+(i<ay.n%k.length?1:0); for(let j=0;j<kac;j++){ let s=null; for(let d=0;d<40;d++){ s=t.uret(); if(!s||!gor.has(s.q)) break; } if(!s) break; gor.add(s.q); s.konu=t.ad; l.push(s); } });
   const sira={dikey:0,satir:1,ders:2}; return (ay.r?R.k(l):l).map((s,i)=>[s,i]).sort((x,y)=>sira[x[0].tip]-sira[y[0].tip]||x[1]-y[1]).map(x=>x[0]); }); }
