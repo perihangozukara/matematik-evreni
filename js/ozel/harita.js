@@ -1,9 +1,9 @@
-/* Kavram haritası: 100 durak, 142 bağ. Merkez başlangıç, dışarı doğru ileri düzey. */
+/* Kavram haritası: 110 durak, 160 bağ. Merkez başlangıç, dışarı doğru ileri düzey. */
 (function(){
 'use strict';
 const h=SZ.h,C2=SZ.c2,PI=Math.PI,sk=SZ.sikis;
-const SIRA=['sayilar','cebir','fonksiyonlar','analiz','doga','trigonometri','geometri','lineer','bilgisayar','dusunme','olasilik'];
-const RENK={sayilar:'#FFB04A',cebir:'#7ED957',fonksiyonlar:'#2FD3A6',analiz:'#FF7A6B',doga:'#B6E34B',trigonometri:'#35C7E8',geometri:'#5C9DFF',lineer:'#B9C6FF',bilgisayar:'#4BE38A',dusunme:'#C58BFF',olasilik:'#FF85C2'};
+const SIRA=['sayilar','cebir','fonksiyonlar','analiz','doga','trigonometri','geometri','lineer','bilgisayar','dusunme','olasilik','burclar'];
+const RENK={sayilar:'#FFB04A',cebir:'#7ED957',fonksiyonlar:'#2FD3A6',analiz:'#FF7A6B',doga:'#B6E34B',trigonometri:'#35C7E8',geometri:'#5C9DFF',lineer:'#B9C6FF',bilgisayar:'#4BE38A',dusunme:'#C58BFF',olasilik:'#FF85C2',burclar:'#F0DF85'};
 /* yerleşim: yarıçap = derinlik, açı = gezegen; sonra komşular birbirini iter */
 let _y=null;
 function yerlesim(){

@@ -34,7 +34,7 @@ SZ.evrenHero=function(e,ek){
 SZ.evrenSayfa=function(kok,e){
   const l=h('ol.durak'); const siradaki=e.dersler.find(d=>!SZ.kayit.bitti(e.id+'/'+d.id));
   e.dersler.forEach(d=>{ const y=e.id+'/'+d.id,b=SZ.kayit.bitti(y); l.append(h('li',h('a'+(b?'.bitti':''),{href:'#/'+y},h('span.sim'+(d.sim.length>4?'.uz':''),{'aria-hidden':'true'},d.sim),h('span',h('b',d.ad),h('span.ne',{m:d.ne}))))); });
-  const ek=h('div.dg-sira',{stil:{marginTop:'22px'}},h('a.dg.ana',{href:'#/'+e.id+'/'+(siradaki||e.dersler[0]).id},siradaki===e.dersler[0]?'İlk durağa git':siradaki?'Kaldığın yerden: '+siradaki.ad:'Baştan gez'),h('a.dg',{href:'#/kagit?k='+e.dersler.map(d=>e.id+'/'+d.id).join(',')+'&n=20&t='+encodeURIComponent(e.ad)},'Çalışma kâğıdı'));
+  const ek=h('div.dg-sira',{stil:{marginTop:'22px'}},h('a.dg.ana',{href:'#/'+e.id+'/'+(siradaki||e.dersler[0]).id},siradaki===e.dersler[0]?'İlk durağa git':siradaki?'Kaldığın yerden: '+siradaki.ad:'Baştan gez'),h('a.dg',{href:'#/kagit?k='+e.dersler.map(d=>e.id+'/'+d.id).join(',')+'&n=20&t='+encodeURIComponent(e.ad)},'Çalışma kâğıdı'),e.arac?h('a.dg',{href:'#/'+e.arac[0]},e.arac[1]):null);
   kok.append(h('div.sayfa',SZ.evrenHero(e,ek),h('div.kap',l,SZ.altBilgi(e))));
 };
 SZ.altBilgi=function(e){ const i=SZ.evrenler.indexOf(e),o=SZ.evrenler[i-1],s=SZ.evrenler[i+1]; return h('nav.ders-alt',{'aria-label':'Komşu gezegenler'},o?h('a',{href:'#/'+o.id},h('small','Önceki gezegen'),h('b',o.ad)):h('span'),s?h('a',{href:'#/'+s.id},h('small','Sonraki gezegen'),h('b',s.ad)):h('span')); };

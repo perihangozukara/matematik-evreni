@@ -1,7 +1,7 @@
 /* SONSUZ · Matematik Evreni — çekirdek yardımcılar */
 (function(){
 'use strict';
-const SZ = window.SZ = { surum:'1.4.0', dersler:{}, ozel:{}, evrenler:[] };
+const SZ = window.SZ = { surum:'1.5.0', dersler:{}, ozel:{}, evrenler:[] };
 
 /* ---------- DOM ---------- */
 // h('div.kart#id', {onclick}, çocuklar...)
@@ -143,10 +143,11 @@ const ses=SZ.ses={
 
 /* ---------- betik yükleyici ---------- */
 const yuklu={};
+/* birden çok dosya verilirse yazıldıkları sırayla çalışırlar (async=false): sonraki, öncekine güvenebilir */
 SZ.yukle=function(yollar){
-  return Promise.all([].concat(yollar).map(y=> yuklu[y] = yuklu[y] || new Promise((ok,no)=>{
-    const s=document.createElement('script'); s.src=y+'?v='+SZ.surum; s.onload=ok; s.onerror=()=>{ delete yuklu[y]; no(new Error('Yüklenemedi: '+y)); }; document.head.append(s);
-  })));
+  const l=[].concat(yollar); return Promise.all(l.map(y=> yuklu[y] = yuklu[y] || new Promise((ok,no)=>{
+    const s=document.createElement('script'); s.async=l.length<2; s.src=y+'?v='+SZ.surum; s.onload=ok; s.onerror=()=>no(new Error('Yüklenemedi: '+y)); document.head.append(s);
+  }))).catch(x=>{ l.forEach(y=>delete yuklu[y]); throw x; });
 };
 SZ.ders=(evren,id,d)=>{ SZ.dersler[evren+'/'+id]=d; };
 SZ.derinler={}; SZ.derin=(evren,o)=>{ for(const k in o) SZ.derinler[evren+'/'+k]=o[k]; };

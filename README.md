@@ -4,10 +4,12 @@ Sıfırdan ileri düzeye, Türkçe ve etkileşimli bir matematik evreni. Her gez
 
 ## İçinde ne var?
 
-- **19 gezegen, 100 ders.** Sayılar, cebir, geometri, fonksiyonlar, trigonometri, olasılık, mantık, analiz, lineer cebir, matematiğin bilgisayardaki yeri, doğa ve kaos.
+- **20 gezegen, 110 ders.** Sayılar, cebir, geometri, fonksiyonlar, trigonometri, olasılık, mantık, analiz, lineer cebir, matematiğin bilgisayardaki yeri, doğa ve kaos, astrolojinin altındaki matematik.
+- **Burçlar Çemberi.** On durak: çemberin 360 derecesi, element ve nitelikler, burç açıları, on iki hayvanlı takvim, Güneş’in burçlarda kaldığı süre, geri giden gezegenler, Venüs’ün beş köşeli yıldızı, yükselen, kayan takımyıldızlar ve astrolojinin nasıl sınandığı.
+- **Doğum haritası.** Bir gün, saat ve yer için Güneş’in, Ay’ın ve gezegenlerin boylamını, yükseleni ve tepe noktasını hesaplar; her sayının nasıl bulunduğunu adım adım yazar. Kişilik ya da gelecek yorumu yapmaz. Girilen bilgi kaydedilmez, gönderilmez, adrese yazılmaz.
 - **Derine in.** Her dersin sonunda bir neden ya da ispat, ardından adım adım açılan iki zor örnek.
-- **İspat kütüphanesi.** 177 adım adım ispat, 57’si canlı şekilli: 100 dersin, Tarih Müzesi’ndeki 42 olayın ve 34 hipotezin her biri için. Her ispatta “Hipotez (verilen)” ve “Hüküm (gösterilecek)” ayrı yazılır, adımların nedeni istenince açılır.
-- **İspat oyunu.** 177 ispatın karışık adımlarını sıraya diz ya da 74 bozuk ispattaki hatayı bul: 47’si gerçek ispatların içine gizlendi, 27’si ünlü sahte ispat. Birden çok doğru sıra varsa hepsi kabul edilir.
+- **İspat kütüphanesi.** 188 adım adım ispat, 64’ü canlı şekilli: 110 dersin, Tarih Müzesi’ndeki 42 olayın ve 34 hipotezin her biri için. Her ispatta “Hipotez (verilen)” ve “Hüküm (gösterilecek)” ayrı yazılır, adımların nedeni istenince açılır.
+- **İspat oyunu.** 188 ispatın karışık adımlarını sıraya diz ya da 78 bozuk ispattaki hatayı bul: 51’i gerçek ispatların içine gizlendi, 27’si ünlü sahte ispat. Birden çok doğru sıra varsa hepsi kabul edilir.
 - **Hipotezler.** 34 hipotez: ispatlanan, çürütülen, bağımsız olan ve hâlâ açık olanlar; bir kısmında karşı örnek avı. Açık olanlara ispat uydurulmaz, yalnız bugün kanıtlanabilen parça gösterilir.
 - **Sinema.** 18 kısa matematik filmi; tarayıcıda çizilir, durdurulup geri sarılır, istenirse sesli okunur.
 - **İşlem atölyesi.** Dört işlem kareli kâğıtta, elde ve onluk bozma gösterilerek; ondalıklı sayılar dahil.
@@ -19,7 +21,7 @@ Sıfırdan ileri düzeye, Türkçe ve etkileşimli bir matematik evreni. Her gez
 - **Süreli deneme.** LGS ve YKS için dörder deneme türü. Aynı numara herkese aynı soruları getirir; yarım kalan deneme saklanır. Sonuçta net, süre ve “önce şu derse dön” listesi çıkar. Kâğıda da basılır.
 - **Minik Kâşifler.** Okuma bilmeyen çocuklar için sesli oyunlar.
 - **Oyun Kuşağı, Tarih Müzesi, Kara Delik** (çözülmemiş sorular), **Laboratuvar** (2B ve 3B grafik çizer).
-- **Kavram haritası.** 100 durak, 142 bağ: hangi konu hangisine dayanıyor?
+- **Kavram haritası.** 110 durak, 160 bağ: hangi konu hangisine dayanıyor?
 - **Seyir defteri.** Aralıklı tekrar takvimi, ilerleme, yedek alma. Seviye belirleme sınavı.
 
 - **İnternetsiz kullanım.** Site bir kez açıldıktan sonra bağlantı olmadan da çalışır; telefona ya da bilgisayara uygulama gibi eklenebilir.
@@ -42,13 +44,18 @@ Dosyalar değişince iki yerde sürüm artırılır: `js/cekirdek/yardimci.js` i
 |---|---|
 | `js/cekirdek/` | Sembolik hesap, formül yazımı, 2B ve 3B çizim motoru |
 | `js/evrenler.js` | Gezegen ve ders listesi, dersler arası bağlar, renkler |
+| `js/gok.js` | Gökyüzü hesabı: yörüngeler, Ay, yükselen, devinim, burç işaretleri |
 | `js/dersler/` | Derslerin anlatımı, sahneleri ve soru üreteçleri |
 | `js/derin/` | “Derine in” bölümleri |
 | `js/ispat.js`, `js/ispat/` | İspat okuyucusu, ispat metinleri; `oyun.js`: adımların bağlılığı ve bozuk ispatlar |
 | `js/film/` | Sinema filmleri |
 | `sw.js`, `manifest.webmanifest`, `simge/` | İnternetsiz kullanım, uygulama simgeleri, paylaşım görseli |
-| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, LGS, YKS, ikisinin ortak deneme motoru (`sinav.js`), oyunlar, minikler, tarih, hipotezler, ispat kütüphanesi, ispat oyunu, laboratuvar, harita, defter |
+| `js/ozel/` | Sinema oynatıcısı, işlem atölyesi, çalışma kâğıdı, zihin, LGS, YKS, ikisinin ortak deneme motoru (`sinav.js`), oyunlar, minikler, tarih, hipotezler, ispat kütüphanesi, ispat oyunu, laboratuvar, harita, defter, doğum haritası |
 | `js/cozucu.js` | Soru çözücü |
+
+## Gökyüzü hesabının sınırı
+
+`js/gok.js` içindeki yörünge sayıları NASA/JPL’nin 1800–2050 için yayımladığı yaklaşık tablodandır. Hesap, NASA’nın ayrıntılı konumlarıyla 5650 yerde karşılaştırıldı; en büyük sapma Jüpiter ve Satürn’de çeyrek derece dolayında. Bu aralığın dışındaki tarihler kabul edilmez.
 
 ## Güncel kalması gereken yer
 

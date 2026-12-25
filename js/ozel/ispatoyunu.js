@@ -85,7 +85,7 @@ function hataSayfa(kok,q){
   kab(kok,iz(h('a',{href:'#/ispatoyunu/hata'},'Hatayı bul')),kp);
 }
 /* karışık tur: üç kurma, üç av */
-const TURG=[,['sayilar','cebir','geometri'],['fonksiyonlar','trigonometri','olasilik','dusunme'],['analiz','lineer','bilgisayar','doga','tarih','hipotez']];
+const TURG=[,['sayilar','cebir','geometri'],['fonksiyonlar','trigonometri','olasilik','dusunme'],['analiz','lineer','bilgisayar','doga','burclar','tarih','hipotez']];
 const turSec=z=>{ const v=V(),az=(l,ok)=>{ const y=R.k(l.filter(x=>!ok(x))),e=R.k(l.filter(ok)); return [...y,...e].slice(0,3); }; const k=az(SZ.ispatListe().filter(p=>TURG[z].includes(p.grup)),p=>v.k[p.yol]),a=az(SZ.ispatHata().filter(q=>q.z===z),q=>v.h[q.id]); return R.k([...k.map(x=>['kur',x]),...a.map(x=>['hata',x])]); }; SZ.ispatTurSec=turSec;
 function turSayfa(kok,z){
   SZ.temaUygula(TEMA); document.title='Karışık tur · İspat oyunu · Sonsuz'; const L=turSec(z),Y=[],kp=h('div'),cu=h('ol.io-yol',{'aria-label':'Turun ilerlemesi'},L.map(()=>h('li'))); let i=-1;

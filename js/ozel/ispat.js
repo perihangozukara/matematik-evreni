@@ -1,7 +1,7 @@
 /* İspat kütüphanesi: bütün ispatlar, yöntemlerine göre; tam sayfa okuyucu */
 (function(){
 'use strict';
-const h=SZ.h; const GR=['sayilar','cebir','geometri','fonksiyonlar','trigonometri','olasilik','dusunme','analiz','lineer','bilgisayar','doga','tarih','hipotez'];
+const h=SZ.h; const GR=['sayilar','cebir','geometri','fonksiyonlar','trigonometri','olasilik','dusunme','analiz','lineer','bilgisayar','doga','burclar','tarih','hipotez'];
 const grAd=g=>g==='hipotez'?'Hipotezler':SZ.evren(g).ad; const grTema=g=>SZ.evren(g==='hipotez'?'cozulmemis':g).tema;
 const liste=()=>GR.flatMap(g=>Object.values(SZ.ispatlar).filter(p=>p.grup===g&&!p.ayni)); SZ.ispatListe=liste;
 /* ispatın ait olduğu yer */

@@ -3,7 +3,7 @@
 'use strict';
 const h=SZ.h,C2=SZ.c2;
 SZ.ispatlar={}; SZ.ispat=(grup,o)=>{ for(const k in o){ const p=o[k]; p.yol=grup+'/'+k; p.grup=grup; p.id=k; SZ.ispatlar[p.yol]=p; } };
-SZ.ispatDosya=['sayilar','cebir','geometri','fonksiyonlar','trigonometri','olasilik','dusunme','analiz','lineer','bilgisayar','doga','tarih','hipotez'];
+SZ.ispatDosya=['sayilar','cebir','geometri','fonksiyonlar','trigonometri','olasilik','dusunme','analiz','lineer','bilgisayar','doga','burclar','tarih','hipotez'];
 SZ.ispatYukle=l=>SZ.yukle([].concat(l||SZ.ispatDosya).map(x=>'js/ispat/'+x+'.js'));
 /* aynı ispatı paylaşan kayıtlar asıl ispatı gösterir */
 SZ.ispatGercek=p=>p&&p.ayni?SZ.ispatlar[p.ayni]:p;
